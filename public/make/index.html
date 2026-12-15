@@ -13,7 +13,8 @@
     <meta name="hax-make-origin" content="https://browser.hax.cloud" />
     <link rel="icon" href="/icon.png" />
     <link rel="stylesheet" href="/page.css" />
-    <script type="module" src="./make.js"></script>
+    <!-- absolute, so the page works at /make and /make/ alike -->
+    <script type="module" src="/make/make.js"></script>
   </head>
   <body>
     <hax-network-bar compact></hax-network-bar>

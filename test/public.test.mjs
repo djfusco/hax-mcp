@@ -135,3 +135,27 @@ test("page colors are DDD tokens that meet WCAG 2.2 AA contrast", () => {
     assert.ok(ratio >= 4.5, what + " is " + ratio.toFixed(2) + ":1");
   }
 });
+
+test("pages load their scripts and styles by absolute path", () => {
+  // the host may serve /make/ as /make (no trailing slash), where "./x.js"
+  // would point at /x.js; absolute paths work at both addresses
+  for (const page of ["index.html", "privacy.html", "make/index.html"]) {
+    const html = fs.readFileSync(path.join(ROOT, "public", page), "utf8");
+    for (const match of html.matchAll(
+      /<(?:script|link)\b[^>]*\b(?:src|href)="([^"]+)"/g,
+    )) {
+      const ref = match[1];
+      assert.ok(
+        ref.startsWith("/") || /^https:\/\//.test(ref),
+        page + " loads " + ref + " by a relative path",
+      );
+    }
+  }
+});
+
+test("vercel.json does not redirect /make/ to /make", () => {
+  const config = JSON.parse(
+    fs.readFileSync(path.join(ROOT, "vercel.json"), "utf8"),
+  );
+  assert.notEqual(config.trailingSlash, false);
+});
