@@ -40,6 +40,7 @@ const PAGE_HEADERS = Object.fromEntries(
 const TYPES = {
   ".html": "text/html; charset=utf-8",
   ".js": "text/javascript; charset=utf-8",
+  ".mjs": "text/javascript; charset=utf-8",
   ".css": "text/css; charset=utf-8",
   ".json": "application/json; charset=utf-8",
   ".txt": "text/plain; charset=utf-8",
@@ -92,7 +93,12 @@ const server = http.createServer(async (req, res) => {
     ...PAGE_HEADERS,
     "content-type": TYPES[path.extname(file)] || "application/octet-stream",
   };
-  if (url.pathname.startsWith("/.well-known/")) {
+  // the Kit supplier definition, and the in-chat preview's scripts (a host
+  // draws the preview in a frame on its own origin)
+  if (
+    url.pathname.startsWith("/.well-known/") ||
+    url.pathname.startsWith("/preview/")
+  ) {
     headers["access-control-allow-origin"] = "*";
   }
   res.writeHead(200, headers);

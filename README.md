@@ -7,16 +7,18 @@ HAX's remote MCP server. An AI assistant that speaks the [Model Context Protocol
 
 ## Tools
 
-| Tool                  | What it does                                                                                      |
-| --------------------- | ------------------------------------------------------------------------------------------------- |
-| `make_site`           | Builds a HAX site from pages the assistant writes (HTML) and returns a link that opens it in Make |
-| `list_skeletons`      | HAX's starter sites (blog, online course, portfolio, department, landing page and more)           |
-| `start_from_skeleton` | A Make link with a skeleton picked and the site name filled in (`?skeleton=&name=`)               |
-| `remix_site`          | A Make link that opens a published HAX site in its import (`?remix=`)                             |
-| `search_elements`     | HAX web components by what they do, with gallery demo links                                       |
-| `list_themes`         | The themes HAX ships; `make_site` takes one by its element name                                   |
-| `search_docs`         | [Learn HAX](https://learn.hax.cloud/) tutorials and [PRAW](https://hax.cloud/) documents          |
-| `get_install_steps`   | Running HAX in the browser, with the HAX CLI, or on a server                                      |
+| Tool                  | What it does                                                                                                                                 |
+| --------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| `make_site`           | Builds a HAX site from pages the assistant writes (HTML) and returns a link that opens it in Make; clients with MCP Apps also show a preview |
+| `check_site`          | Checks draft pages before `make_site`: alt text, right answers on questions, tags and attributes HAX has                                     |
+| `get_element`         | One HAX element's attributes, editor settings and a working example of its markup                                                            |
+| `list_skeletons`      | HAX's starter sites (blog, online course, portfolio, department, landing page and more)                                                      |
+| `start_from_skeleton` | A Make link with a skeleton picked and the site name filled in (`?skeleton=&name=`)                                                          |
+| `remix_site`          | A Make link that opens a published HAX site in its import (`?remix=`)                                                                        |
+| `search_elements`     | HAX web components by what they do, with gallery demo links                                                                                  |
+| `list_themes`         | The themes HAX ships; `make_site` takes one by its element name                                                                              |
+| `search_docs`         | [Learn HAX](https://learn.hax.cloud/) tutorials and [PRAW](https://hax.cloud/) documents                                                     |
+| `get_install_steps`   | Running HAX in the browser, with the HAX CLI, or on a server                                                                                 |
 
 Every tool is annotated read-only, not destructive and closed world: tools answer from data bundled with the server or return a link, and nothing anywhere changes until the person opens a link and says yes in Make.
 
@@ -26,18 +28,23 @@ Every tool is annotated read-only, not destructive and closed world: tools answe
 2. When the person opens the link, their browser loads `/make/` without sending the fragment, so the server never receives the site. The page unpacks it, checks it with HAXcms's own import rules (`hax-site-check.js`, served by Make), and builds the site zip in the browser.
 3. **Open in Make** hands the zip to Make with Make's `open-in-hax.js`: the [`hax-handoff` protocol](https://github.com/haxtheweb/haxcms-browser#open-in-hax-hand-a-site-over-from-another-website) ([haxtheweb/issues#3405](https://github.com/haxtheweb/issues/issues/3405)). Make names this server in its prompt (it is a [Kit supplier](https://github.com/haxtheweb/kit-schema): `/.well-known/kit-supplier.json`, one Kit per theme), and imports the site through HAXcms's import route, which sanitizes it like any import.
 
+### The preview in the conversation
+
+`make_site` names an [MCP App](https://modelcontextprotocol.io/extensions/apps/overview) resource, `ui://hax/site-preview.html` (`src/preview.js`). Hosts that show MCP Apps, such as Claude, draw it beside the tool's answer: the site's pages drawn with real HAX elements from the HAX CDN, a page list, and **Open in Make**, which opens the same link through the host. The page's script is `public/preview/preview.js`, served from this server; it imports the MCP Apps client and DOMPurify from `public/preview/vendor/`, which `npm run build:public` copies from `node_modules` (not committed). Page HTML is sanitized before it is drawn (SECURITY.md). The theme's own layout, and images from other websites, show once the site is in Make. Clients without MCP Apps get the link as before.
+
 Starting from a skeleton and remixing need no handoff: Make already takes `?skeleton=<name>&name=<site>` and `?remix=<address>`.
 
 ## Where the search data comes from
 
 `npm run build` writes `data/*.json` (`scripts/build-data.mjs`) and then `public/.well-known/kit-supplier.json` (`scripts/build-public.mjs`):
 
-| File                  | Source                                                                                                                          |
-| --------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
-| `data/elements.json`  | [webcomponents.hax.cloud/elements-catalog.json](https://webcomponents.hax.cloud/elements-catalog.json)                          |
-| `data/skeletons.json` | haxcms-nodejs main, `src/coreConfig/skeletons/*.json`                                                                           |
-| `data/themes.json`    | haxcms-nodejs main, `src/coreConfig/themes.json` (not hidden)                                                                   |
-| `data/docs.json`      | Learn's and hax.cloud's `site.json` and `llms.txt`, and [PRAW's llms.txt](https://github.com/haxtheweb/praw/blob/main/llms.txt) |
+| File                        | Source                                                                                                                                         |
+| --------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| `data/elements.json`        | [webcomponents.hax.cloud/elements-catalog.json](https://webcomponents.hax.cloud/elements-catalog.json)                                         |
+| `data/element-details.json` | each HAX-capable element's `haxProperties` (settings, `demoSchema`) from the HAX CDN, and its `custom-elements.json` from webcomponents master |
+| `data/skeletons.json`       | haxcms-nodejs main, `src/coreConfig/skeletons/*.json`                                                                                          |
+| `data/themes.json`          | haxcms-nodejs main, `src/coreConfig/themes.json` (not hidden)                                                                                  |
+| `data/docs.json`            | Learn's and hax.cloud's `site.json` and `llms.txt`, and [PRAW's llms.txt](https://github.com/haxtheweb/praw/blob/main/llms.txt)                |
 
 Vercel runs the build on every deploy, and `.github/workflows/vercel-nightly.yml` asks for a build of main every night, so the data follows HAX without commits here. A source that can't be reached keeps the copy committed in this repository (`--strict` fails instead). The server only reads these files: it fetches nothing while answering a request.
 

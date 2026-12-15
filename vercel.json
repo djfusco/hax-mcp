@@ -33,6 +33,13 @@
       "headers": [{ "key": "Cache-Control", "value": "no-cache" }]
     },
     {
+      "source": "/preview/(.*)",
+      "headers": [
+        { "key": "Access-Control-Allow-Origin", "value": "*" },
+        { "key": "Cache-Control", "value": "public, max-age=300" }
+      ]
+    },
+    {
       "source": "/.well-known/kit-supplier.json",
       "headers": [
         { "key": "Access-Control-Allow-Origin", "value": "*" },

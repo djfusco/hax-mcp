@@ -22,6 +22,8 @@ test("every tool has a title, description, schemas and safe annotations", async 
   const { tools } = await rpc("tools/list");
   const names = tools.map((t) => t.name).sort();
   assert.deepEqual(names, [
+    "check_site",
+    "get_element",
     "get_install_steps",
     "list_skeletons",
     "list_themes",
@@ -75,14 +77,24 @@ test("list_skeletons lists them all, and filters by category", async () => {
   assert.equal(all.length, skeletons.length);
   assert.ok(all.some((s) => s.machineName === "blog"));
   assert.ok(!all.some((s) => s.machineName === "default-starter"));
-  const courses = (await callTool("list_skeletons", { category: "course" }))
+  const courses = (await callTool("list_skeletons", { category: "Course" }))
     .structuredContent.skeletons;
   assert.ok(courses.length > 0);
-  assert.ok(
-    courses.every((s) =>
-      s.category.map((c) => c.toLowerCase()).includes("course"),
-    ),
+  assert.ok(courses.every((s) => s.category.includes("Course")));
+});
+
+test("list_skeletons offers its categories as a fixed list", async () => {
+  const { tools } = await rpc("tools/list");
+  const tool = tools.find((t) => t.name === "list_skeletons");
+  const categories = tool.inputSchema.properties.category.enum;
+  assert.ok(Array.isArray(categories) && categories.includes("Course"));
+  assert.deepEqual(
+    [...categories].sort(),
+    [...new Set(skeletons.flatMap((s) => s.category))].sort(),
   );
+  // anything else is refused before the tool runs
+  const result = await callTool("list_skeletons", { category: "Spaceships" });
+  assert.equal(result.isError, true);
 });
 
 test("start_from_skeleton links to Make with the skeleton and name", async () => {
