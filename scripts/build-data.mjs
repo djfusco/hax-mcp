@@ -7,6 +7,11 @@
  * Builds the search data the connector answers from, into data/*.json:
  *
  *   data/elements.json   webcomponents.hax.cloud/elements-catalog.json
+ *   data/element-details.json
+ *                        for each HAX-capable element: its haxProperties
+ *                        (editor settings and demoSchema) from the HAX CDN,
+ *                        and its custom-elements.json (attributes and slots)
+ *                        from webcomponents master
  *   data/skeletons.json  haxcms-nodejs main, src/coreConfig/skeletons/*.json
  *   data/themes.json     haxcms-nodejs main, src/coreConfig/themes.json
  *   data/docs.json       Learn (learn.hax.cloud) and PRAW (hax.cloud, and
@@ -45,6 +50,10 @@ const SOURCES = {
   // hax.cloud redirects here
   hax: "https://www.hax.cloud/",
   prawLlms: "https://raw.githubusercontent.com/haxtheweb/praw/main/llms.txt",
+  // each element's custom-elements.json, from webcomponents master
+  // (elements/<package name>/custom-elements.json)
+  webcomponents:
+    "https://raw.githubusercontent.com/haxtheweb/webcomponents/master/elements/",
 };
 
 const missed = [];
@@ -157,6 +166,176 @@ async function buildElements() {
     throw new Error("elements-catalog.json listed no elements");
   }
   write("elements.json", { source: SOURCES.elements, preferred, elements });
+}
+
+// camelCase property names as the attributes HTML uses
+function kebab(name) {
+  return String(name).replace(/[A-Z]/g, (c) => "-" + c.toLowerCase());
+}
+
+function escapeAttribute(value) {
+  return String(value)
+    .replace(/&/g, "&amp;")
+    .replace(/"/g, "&quot;")
+    .replace(/</g, "&lt;");
+}
+
+// a working example of the element, from the first entry of its demoSchema:
+// the markup HAX itself drops into a page when someone adds it
+function demoSnippet(schema, tag) {
+  const demo = Array.isArray(schema) ? schema[0] : null;
+  if (!demo || demo.tag !== tag) {
+    return "";
+  }
+  const attributes = [];
+  for (const [name, value] of Object.entries(demo.properties || {})) {
+    if (value === false || value === null || value === undefined) {
+      continue;
+    }
+    if (!/^[A-Za-z][A-Za-z0-9-]*$/.test(name)) {
+      continue;
+    }
+    const attribute = kebab(name);
+    if (value === true) {
+      attributes.push(attribute);
+    } else if (typeof value === "object") {
+      attributes.push(
+        attribute + '="' + escapeAttribute(JSON.stringify(value)) + '"',
+      );
+    } else {
+      attributes.push(attribute + '="' + escapeAttribute(value) + '"');
+    }
+  }
+  const content = typeof demo.content === "string" ? demo.content.trim() : "";
+  const snippet =
+    "<" +
+    tag +
+    (attributes.length ? " " + attributes.join(" ") : "") +
+    ">" +
+    (content ? "\n" + content + "\n" : "") +
+    "</" +
+    tag +
+    ">";
+  // a cut-off example would be broken markup: leave a long one out
+  return snippet.length <= 4000 ? snippet : "";
+}
+
+// one HAX editor setting: what it changes, and how the editor asks for it
+function setting(entry) {
+  if (!entry || typeof entry !== "object") {
+    return null;
+  }
+  const target = entry.attribute
+    ? { attribute: text(entry.attribute, 80) }
+    : entry.property
+      ? { attribute: kebab(text(entry.property, 80)) }
+      : entry.slot !== undefined
+        ? { slot: text(entry.slot, 80) || "default" }
+        : null;
+  if (!target) {
+    return null;
+  }
+  return Object.assign(target, {
+    title: text(entry.title, 120),
+    description: text(entry.description, 300),
+    input: text(entry.inputMethod, 40),
+    required: entry.required === true,
+  });
+}
+
+// run `work` over items, a few at a time
+async function eachLimited(items, limit, work) {
+  let next = 0;
+  await Promise.all(
+    Array.from({ length: Math.min(limit, items.length) }, async () => {
+      while (next < items.length) {
+        const item = items[next++];
+        await work(item);
+      }
+    }),
+  );
+}
+
+async function buildElementDetails() {
+  const catalog = JSON.parse(
+    fs.readFileSync(path.join(DATA, "elements.json"), "utf8"),
+  );
+  const capable = catalog.elements.filter(
+    (e) => e.haxCapable && /^@haxtheweb\/[a-z0-9-]+$/.test(e.package),
+  );
+  const details = [];
+  await eachLimited(capable, 8, async (element) => {
+    const base = CDN + element.package + "/";
+    let hax = null;
+    let manifest = null;
+    try {
+      hax = await get(
+        base + "lib/" + element.tag + ".haxProperties.json",
+        "json",
+      );
+    } catch {
+      // some elements keep their haxProperties in their code
+    }
+    try {
+      manifest = await get(
+        SOURCES.webcomponents +
+          element.package.slice("@haxtheweb/".length) +
+          "/custom-elements.json",
+        "json",
+      );
+    } catch {
+      // not every package publishes a manifest
+    }
+    const declaration = manifest
+      ? (manifest.modules || [])
+          .flatMap((m) => m.declarations || [])
+          .find((d) => d && d.tagName === element.tag)
+      : null;
+    if (!hax && !declaration) {
+      return;
+    }
+    const settings = hax && hax.settings ? hax.settings : {};
+    details.push({
+      tag: element.tag,
+      attributes: (declaration && Array.isArray(declaration.attributes)
+        ? declaration.attributes
+        : []
+      )
+        // what HTML can set: lowercase names, not internal (_name) ones
+        .filter(
+          (a) =>
+            a && typeof a.name === "string" && /^[a-z][a-z0-9-]*$/.test(a.name),
+        )
+        .slice(0, 80)
+        .map((a) => ({
+          name: text(a.name, 80),
+          type: text(a.type && a.type.text, 120),
+          description: text(a.description, 300),
+          default: text(a.default, 120),
+        })),
+      slots: (declaration && Array.isArray(declaration.slots)
+        ? declaration.slots
+        : []
+      )
+        .filter((slot) => slot && typeof slot.name === "string")
+        .slice(0, 30)
+        .map((slot) => ({
+          name: text(slot.name, 80) || "default",
+          description: text(slot.description, 300),
+        })),
+      settings: []
+        .concat(settings.configure || [], settings.advanced || [])
+        .map(setting)
+        .filter(Boolean)
+        .slice(0, 60),
+      example: hax ? demoSnippet(hax.demoSchema, element.tag) : "",
+    });
+  });
+  if (details.length === 0) {
+    throw new Error("no element details could be read from the HAX CDN");
+  }
+  details.sort((a, b) => a.tag.localeCompare(b.tag));
+  write("element-details.json", { source: CDN, elements: details });
 }
 
 function haxcmsNodejsDir() {
@@ -387,6 +566,7 @@ async function buildDocs() {
 }
 
 await step("elements", buildElements);
+await step("element details", buildElementDetails);
 await step("skeletons and themes", async () => {
   const { dir, cleanup } = haxcmsNodejsDir();
   try {

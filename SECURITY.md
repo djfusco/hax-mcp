@@ -22,6 +22,16 @@ These are the invariants a change must not break. The code repeats them where th
 - The fragment is taken out of the address bar once read, so it is not copied into the handoff offer's generator address.
 - The pages are served with a Content-Security-Policy that allows scripts only from this origin, Make's and the HAX CDN (cdn.hax.cloud, for the DDD design system and HAX elements that draw the pages), and forbids framing.
 
+**The in-chat preview draws only sanitized pages.**
+
+- `make_site` names a `ui://` MCP App resource (`src/preview.js`). It is a fixed page: it holds no site, and its one script is `public/preview/preview.js` from this server's own origin. The site arrives in the tool result.
+- Page HTML is sanitized with DOMPurify before it is drawn, and is drawn as nodes, never written as an HTML string: no `<script>`, `<style>`, `<iframe>`, `<object>`, `<embed>`, `<form>`, `<base>`, `<link>` or `<meta>`; no event handler attributes; no `javascript:`, `vbscript:` or `data:` address in any attribute. Custom elements keep their content and lowercase attributes.
+- HAX elements load only from the HAX CDN, and only the modules this server names from its own element list, shaped like a HAX package path (`IMPORT_PATH`).
+- Text from the site (titles, theme name) is set as text.
+- The resource declares only this server's origin and the HAX CDN for scripts, styles and images, the HAX CDN for requests, and the video hosts video-player embeds for frames.
+- Open in Make opens only this server's own `/make/` link carrying a site, and only through the host, which asks the person.
+- `check_site` reads the pages and the bundled data only, and changes nothing.
+
 **Links point where they say.**
 
 - `start_from_skeleton` takes only skeletons in the bundled list.

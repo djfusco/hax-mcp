@@ -11,12 +11,34 @@
  * a site uses as the offer's kit id.
  *
  * PUBLIC_ORIGIN sets the addresses in it (default https://mcp.hax.cloud).
+ *
+ * Also copies what the in-chat preview's script (public/preview/preview.js)
+ * imports into public/preview/vendor/: the MCP Apps client (ext-apps, MIT)
+ * and DOMPurify (Apache-2.0 / MPL-2.0), from node_modules, with their
+ * license files. They are build output, not committed.
  */
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
+
+// [what to copy from node_modules, as what in public/preview/vendor/]
+export const VENDOR = [
+  ["@modelcontextprotocol/ext-apps/dist/src/app-with-deps.js", "ext-apps.js"],
+  ["@modelcontextprotocol/ext-apps/LICENSE", "ext-apps.LICENSE.txt"],
+  ["dompurify/dist/purify.es.mjs", "purify.es.mjs"],
+  ["dompurify/LICENSE", "dompurify.LICENSE.txt"],
+];
+
+export function copyVendor() {
+  const out = path.join(ROOT, "public", "preview", "vendor");
+  fs.mkdirSync(out, { recursive: true });
+  for (const [from, to] of VENDOR) {
+    fs.copyFileSync(path.join(ROOT, "node_modules", from), path.join(out, to));
+  }
+  process.stdout.write("[build-public] copied public/preview/vendor/\n");
+}
 
 export function kitSupplier(origin, themes) {
   const base = new URL("/", origin).href;
@@ -82,4 +104,5 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   process.stdout.write(
     "[build-public] wrote public/.well-known/kit-supplier.json\n",
   );
+  copyVendor();
 }

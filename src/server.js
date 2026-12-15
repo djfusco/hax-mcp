@@ -14,18 +14,35 @@
  *   to another address.
  * - Every tool declares its annotations: read-only, not destructive, closed
  *   world.
+ * - make_site's in-chat preview (an MCP App, src/preview.js) draws only
+ *   sanitized page HTML, and loads HAX elements only from the HAX CDN.
  */
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
-import { z } from "zod";
 import {
+  RESOURCE_MIME_TYPE,
+  registerAppResource,
+  registerAppTool,
+} from "@modelcontextprotocol/ext-apps/server";
+import { z } from "zod";
+import { checkPages } from "./check.js";
+import {
+  detailsByTag,
   docs,
+  elementByTag,
   elements,
   preferredElements,
   skeletonByName,
+  skeletonCategories,
   skeletons,
   themeByElement,
   themes,
 } from "./data.js";
+import {
+  PREVIEW_URI,
+  elementImports,
+  previewCsp,
+  previewHtml,
+} from "./preview.js";
 import { rank } from "./search.js";
 import {
   DEFAULT_THEME,
@@ -46,6 +63,8 @@ const INSTRUCTIONS = [
   "HAX (haxtheweb.org) is a free, open source way to build websites, courses and portfolios out of accessible web components.",
   "Make (browser.hax.cloud) runs HAX entirely in the person's browser: no account, nothing to install, and sites save to their own computer or browser.",
   "To start someone's site: call list_skeletons and start_from_skeleton for a ready-made starter, or write the pages yourself and call make_site, using list_themes for the look and search_elements for HAX blocks to use in the page HTML.",
+  "Before using a HAX element in page HTML, call get_element for its attributes and a working example. Call check_site on the pages before make_site and fix its errors (alt text on every image, a right answer on every question).",
+  "Where the client shows MCP Apps, make_site's answer also shows a preview of the site in the conversation.",
   "Both return a link for the person to open. Give it to them as a link. Make asks them before it takes the site, so nothing is made until they agree.",
   "search_docs finds Learn HAX tutorials and PRAW, HAX's own documents (why it exists, its pillars, its rules). get_install_steps covers installing HAX to run on their own machine or server.",
 ].join(" ");
@@ -172,6 +191,175 @@ export function createServer(options) {
     },
   );
 
+  server.registerTool(
+    "get_element",
+    {
+      title: "Get a HAX element's details",
+      description:
+        "Everything needed to write one HAX element into page HTML correctly: its attributes, the settings the HAX editor offers for it (including slots), and a working example of its markup. Call it for each HAX element you use with make_site.",
+      inputSchema: {
+        tag: z
+          .string()
+          .min(1)
+          .max(100)
+          .describe("The element's tag, such as multiple-choice."),
+      },
+      outputSchema: {
+        tag: z.string(),
+        title: z.string(),
+        description: z.string(),
+        haxCapable: z.boolean(),
+        import: z.string(),
+        demo: z.string(),
+        attributes: z.array(
+          z.object({
+            name: z.string(),
+            type: z.string(),
+            description: z.string(),
+            default: z.string(),
+          }),
+        ),
+        settings: z.array(
+          z.object({
+            attribute: z.string().optional(),
+            slot: z.string().optional(),
+            title: z.string(),
+            description: z.string(),
+            input: z.string(),
+            required: z.boolean(),
+          }),
+        ),
+        example: z.string(),
+      },
+      annotations: READ_ONLY,
+    },
+    async ({ tag }) => {
+      const wanted = tag.trim().toLowerCase().replace(/^<|>$/g, "");
+      const element = elementByTag.get(wanted);
+      if (!element) {
+        const near = rank(
+          elements.filter((e) => e.haxCapable),
+          wanted.replace(/-/g, " "),
+          { tag: 3, title: 2, tags: 1 },
+          5,
+        ).map((e) => e.tag);
+        return errorResult(
+          "HAX has no element called " +
+            wanted +
+            "." +
+            (near.length ? " Close matches: " + near.join(", ") + "." : "") +
+            " Find one with search_elements.",
+        );
+      }
+      const details = detailsByTag.get(wanted);
+      const result = {
+        tag: element.tag,
+        title: element.title,
+        description: element.description,
+        haxCapable: element.haxCapable,
+        import: element.import,
+        demo: GALLERY + "?element=" + encodeURIComponent(element.tag),
+        attributes: details ? details.attributes : [],
+        settings: details ? details.settings : [],
+        example: details ? details.example : "",
+      };
+      return jsonResult(
+        (element.haxCapable
+          ? ""
+          : "Note: the HAX editor can't place or edit " +
+            element.tag +
+            "; prefer a haxCapable element. ") +
+          (details
+            ? "Details for " +
+              element.tag +
+              ". Start from the example and change only what the page needs:"
+            : "HAX doesn't list attributes for " +
+              element.tag +
+              "; see its demo for how it is used:"),
+        result,
+      );
+    },
+  );
+
+  const pageShape = z.object({
+    title: z
+      .string()
+      .min(1)
+      .max(LIMITS.maxTitle)
+      .describe("The page's title, shown in the menu."),
+    html: z
+      .string()
+      .max(LIMITS.maxPageHtml)
+      .describe(
+        "The page body as HTML, without <html>, <head> or <body>, and without repeating the title as a heading.",
+      ),
+    parent: z
+      .number()
+      .int()
+      .min(0)
+      .optional()
+      .describe(
+        "To put this page under another one: that page's position in this list, counting from 0. It must come earlier in the list.",
+      ),
+  });
+
+  server.registerTool(
+    "check_site",
+    {
+      title: "Check pages before making a site",
+      description:
+        "Check the pages you are about to pass to make_site, the same way, before you call it. It reports errors to fix (images without alt text, questions with no right answer, scripts or event handlers HAX removes) and warnings (tags that aren't HAX elements, attributes an element doesn't have, an h1 inside a page). Changes nothing.",
+      inputSchema: {
+        pages: z
+          .array(pageShape)
+          .min(1)
+          .max(LIMITS.maxPages)
+          .describe("The pages, as you would pass them to make_site."),
+      },
+      outputSchema: {
+        ok: z.boolean(),
+        errors: z.number(),
+        warnings: z.number(),
+        problems: z.array(
+          z.object({
+            page: z.number(),
+            pageTitle: z.string(),
+            severity: z.enum(["error", "warning"]),
+            message: z.string(),
+            tag: z.string().optional(),
+          }),
+        ),
+        elementsUsed: z.array(z.string()),
+      },
+      annotations: READ_ONLY,
+    },
+    async ({ pages }) => {
+      const { problems, tagsUsed } = checkPages(pages, {
+        elementByTag,
+        detailsByTag,
+      });
+      const errors = problems.filter((p) => p.severity === "error").length;
+      const warnings = problems.length - errors;
+      return jsonResult(
+        problems.length === 0
+          ? "No problems found. The pages are ready for make_site."
+          : errors +
+              (errors === 1 ? " error" : " errors") +
+              " and " +
+              warnings +
+              (warnings === 1 ? " warning" : " warnings") +
+              ". Fix the errors before make_site; look at each warning.",
+        {
+          ok: errors === 0,
+          errors,
+          warnings,
+          problems: problems.slice(0, 200),
+          elementsUsed: tagsUsed,
+        },
+      );
+    },
+  );
+
   const skeletonShape = {
     machineName: z.string(),
     title: z.string(),
@@ -189,25 +377,17 @@ export function createServer(options) {
         "List HAX's skeletons: ready-made starter sites (blog, online course, portfolio, department, landing page and more) with their theme and top-level pages. Start one with start_from_skeleton.",
       inputSchema: {
         category: z
-          .string()
-          .max(60)
+          .enum(skeletonCategories)
           .optional()
-          .describe(
-            "Only skeletons in this category, such as Website, Course, Portfolio or Blog.",
-          ),
+          .describe("Only skeletons in this category."),
       },
       outputSchema: { skeletons: z.array(z.object(skeletonShape)) },
       annotations: READ_ONLY,
     },
     async ({ category }) => {
-      const wanted = category ? category.trim().toLowerCase() : "";
+      const wanted = category || "";
       const list = skeletons
-        .filter(
-          (s) =>
-            !wanted ||
-            s.category.some((c) => c.toLowerCase() === wanted) ||
-            s.tags.some((t) => t.toLowerCase() === wanted),
-        )
+        .filter((s) => !wanted || s.category.includes(wanted))
         .map((s) => ({
           machineName: s.machineName,
           title: s.title,
@@ -321,12 +501,35 @@ export function createServer(options) {
     },
   );
 
-  server.registerTool(
+  registerAppResource(
+    server,
+    "HAX site preview",
+    PREVIEW_URI,
+    {
+      description:
+        "A preview of a site make_site built: its pages drawn with real HAX elements, and Open in Make.",
+    },
+    async () => ({
+      contents: [
+        {
+          uri: PREVIEW_URI,
+          mimeType: RESOURCE_MIME_TYPE,
+          text: previewHtml(publicOrigin),
+          _meta: {
+            ui: { csp: previewCsp(publicOrigin), prefersBorder: true },
+          },
+        },
+      ],
+    }),
+  );
+
+  registerAppTool(
+    server,
     "make_site",
     {
       title: "Make a HAX site",
       description:
-        "Build a HAX site from pages you write and get a link that opens it in Make (HAX in the browser), where the person can keep editing and publish it. Write each page's body as semantic HTML (headings, paragraphs, lists, links, images by https address); HAX elements from search_elements work too. The site travels inside the link and is assembled in the person's browser; Make shows them what is arriving and asks before taking it. Give them the link.",
+        "Build a HAX site from pages you write and get a link that opens it in Make (HAX in the browser), where the person can keep editing and publish it. Write each page's body as semantic HTML (headings, paragraphs, lists, links, images by https address); HAX elements from search_elements work too, written as get_element shows. Run check_site on the pages first. The site travels inside the link and is assembled in the person's browser; Make shows them what is arriving and asks before taking it. Give them the link. Clients that show MCP Apps also show a preview of the site.",
       inputSchema: {
         title: z
           .string()
@@ -346,29 +549,7 @@ export function createServer(options) {
             "A theme element from list_themes (default " + DEFAULT_THEME + ").",
           ),
         pages: z
-          .array(
-            z.object({
-              title: z
-                .string()
-                .min(1)
-                .max(LIMITS.maxTitle)
-                .describe("The page's title, shown in the menu."),
-              html: z
-                .string()
-                .max(LIMITS.maxPageHtml)
-                .describe(
-                  "The page body as HTML, without <html>, <head> or <body>, and without repeating the title as a heading.",
-                ),
-              parent: z
-                .number()
-                .int()
-                .min(0)
-                .optional()
-                .describe(
-                  "To put this page under another one: that page's position in this list, counting from 0. It must come earlier in the list.",
-                ),
-            }),
-          )
+          .array(pageShape)
           .min(1)
           .max(LIMITS.maxPages)
           .describe(
@@ -380,23 +561,73 @@ export function createServer(options) {
         siteName: z.string(),
         theme: z.string(),
         pages: z.array(z.string()),
+        // for the in-chat preview (left out of the text the model reads)
+        preview: z
+          .object({
+            title: z.string(),
+            theme: z.object({
+              element: z.string(),
+              name: z.string(),
+              thumbnail: z.string().nullable(),
+            }),
+            pages: z.array(
+              z.object({
+                title: z.string(),
+                html: z.string(),
+                depth: z.number(),
+              }),
+            ),
+            imports: z.array(z.string()),
+          })
+          .optional(),
       },
       annotations: { ...READ_ONLY, idempotentHint: false },
+      _meta: { ui: { resourceUri: PREVIEW_URI } },
     },
     async (input) => {
       try {
         const built = buildSite(input, themeByElement);
         const theme = built.siteJson.metadata.theme.element;
         const openUrl = makeLink(publicOrigin, built, theme);
-        return jsonResult(
-          "The site is ready. Give the person this link: it opens a page that hands the site to Make, which asks them before taking it.",
-          {
-            openUrl,
-            siteName: machineName(input.title),
-            theme,
-            pages: built.siteJson.items.map((i) => i.title),
+        const summary = {
+          openUrl,
+          siteName: machineName(input.title),
+          theme,
+          pages: built.siteJson.items.map((i) => i.title),
+        };
+        const themeInfo = themeByElement.get(theme);
+        const depthOf = (index, seen = 0) =>
+          input.pages[index].parent === undefined || seen > LIMITS.maxDepth
+            ? 0
+            : 1 + depthOf(input.pages[index].parent, seen + 1);
+        const preview = {
+          title: built.siteJson.title,
+          theme: {
+            element: theme,
+            name: (themeInfo && themeInfo.name) || theme,
+            thumbnail: (themeInfo && themeInfo.thumbnail) || null,
           },
-        );
+          pages: input.pages.map((page, index) => ({
+            title: page.title,
+            html: page.html,
+            depth: depthOf(index),
+          })),
+          imports: elementImports(
+            input.pages.map((page) => page.html),
+            elementByTag,
+          ),
+        };
+        return {
+          content: [
+            {
+              type: "text",
+              text:
+                "The site is ready. Give the person this link: it opens a page that hands the site to Make, which asks them before taking it.\n\n" +
+                JSON.stringify(summary, null, 2),
+            },
+          ],
+          structuredContent: { ...summary, preview },
+        };
       } catch (error) {
         if (error instanceof SiteInputError) {
           return errorResult(error.message);

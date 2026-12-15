@@ -5,3 +5,4 @@ package-lock.json
 LICENSE
 data/
 public/.well-known/
+public/preview/vendor/

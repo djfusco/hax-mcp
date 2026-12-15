@@ -17,7 +17,8 @@ const noInterpolatedExec = {
     "Do not interpolate values into exec() shell strings; pass arguments as an array.",
 };
 
-// Security: the /make/ page shows what arrives in a link as text only.
+// Security: the /make/ page shows what arrives in a link as text only, and
+// the preview draws page bodies only as DOMPurify's sanitized nodes.
 const noInnerHtml = {
   selector:
     "AssignmentExpression[left.property.name=/^(innerHTML|outerHTML)$/]",
@@ -26,7 +27,15 @@ const noInnerHtml = {
 };
 
 export default [
-  { ignores: ["node_modules/", ".haxcms-nodejs/", ".vercel/", "data/"] },
+  {
+    ignores: [
+      "node_modules/",
+      ".haxcms-nodejs/",
+      ".vercel/",
+      "data/",
+      "public/preview/vendor/",
+    ],
+  },
   js.configs.recommended,
   {
     languageOptions: {
