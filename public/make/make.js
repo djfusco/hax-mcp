@@ -17,9 +17,12 @@
  * - Everything from the link is shown as text (textContent), never as HTML.
  * - The offer names this page without its fragment, so the site is not
  *   copied into the offer's generator address.
+ * - The HAX elements (hax.js) only draw the page; it still works without
+ *   them.
  */
 import { readPayload, siteEntries, PayloadError } from "./payload.js";
 import { zipStore } from "./zip.js";
+import { ready as haxElements } from "../hax.js";
 
 const MAKE_ORIGIN = new URL(
   document.querySelector('meta[name="hax-make-origin"]').content,
@@ -141,8 +144,11 @@ async function start(fragment) {
     );
     return;
   }
+  let openInHax;
   try {
-    await import(new URL("/open-in-hax.js", MAKE_ORIGIN).href);
+    ({ openInHax } = await import(
+      new URL("/open-in-hax.js", MAKE_ORIGIN).href
+    ));
   } catch (error) {
     console.warn("[hax-connector] open-in-hax", error);
     problem(
@@ -150,6 +156,13 @@ async function start(fragment) {
     );
     return;
   }
+  // the page still works with plain markup if the HAX CDN is slow or away
+  await Promise.race([
+    haxElements.catch((error) =>
+      console.warn("[hax-connector] elements", error),
+    ),
+    new Promise((resolve) => setTimeout(resolve, 8000)),
+  ]);
 
   byId("site-title").textContent = title;
   const theme =
@@ -163,28 +176,57 @@ async function start(fragment) {
       : payload.site.items.length + " pages";
   byId("site-pages").replaceChildren(pageTree(payload.site.items));
 
-  const button = document.createElement("open-in-hax");
-  button.setAttribute("site-title", title);
-  button.setAttribute("generator", "HAX connector");
-  button.setAttribute("target", new URL("/?handoff=1", MAKE_ORIGIN).href);
-  if (payload.kit) {
-    button.setAttribute(
-      "kit-supplier",
-      new URL("/.well-known/kit-supplier.json", globalThis.location.origin)
-        .href,
-    );
-    button.setAttribute("kit-id", payload.kit);
-  }
-  button.textContent = "Open in Make";
-  button.getSite = () => new Blob([zip], { type: "application/zip" });
-  button.addEventListener("open-in-hax-result", (event) => {
-    const result = event.detail || {};
+  const kit = payload.kit
+    ? {
+        supplier: new URL(
+          "/.well-known/kit-supplier.json",
+          globalThis.location.origin,
+        ).href,
+        id: payload.kit,
+      }
+    : undefined;
+  // a link to Make, so it reads and works as one; pressing it runs the
+  // handoff instead of plain navigation
+  const button = document.createElement("simple-cta");
+  button.setAttribute("label", "Open in Make");
+  button.setAttribute("icon", "icons:open-in-new");
+  button.setAttribute("link", new URL("/", MAKE_ORIGIN).href);
+  button.setAttribute("large", "");
+  let busy = false;
+  button.addEventListener("click", async (event) => {
+    event.preventDefault();
+    if (busy) {
+      return;
+    }
+    busy = true;
+    button.setAttribute("disabled", "");
     const status = byId("status");
+    status.textContent =
+      "Waiting for Make. Answer its question in the new tab.";
+    let result;
+    try {
+      result = await openInHax({
+        getSite: () => new Blob([zip], { type: "application/zip" }),
+        title,
+        generator: {
+          name: "HAX connector",
+          url: new URL("/make/", globalThis.location.origin).href,
+        },
+        kit,
+        target: new URL("/?handoff=1", MAKE_ORIGIN).href,
+      });
+    } finally {
+      busy = false;
+      button.removeAttribute("disabled");
+    }
     status.textContent = result.ok
       ? "Done. The site is open in Make" +
         (result.name ? " as " + result.name : "") +
         ". You can close this tab."
       : ERRORS[result.error] || "The site could not be opened in Make.";
+    if (result.ok) {
+      document.querySelector("ddd-steps-list").setAttribute("current", "3");
+    }
   });
   byId("open-slot").replaceChildren(button);
   show("ready");

@@ -1,119 +1,112 @@
 /*
- * Shared styles for the connector's pages. Colors match Make's bar
- * (browser.hax.cloud); every text color meets WCAG 2.2 AA contrast on its
- * background in light and dark mode (test/contrast.test.mjs checks them).
+ * Layout for the connector's pages, in DDD tokens (the HAX design system,
+ * turned on by d-d-d in hax.js). Colors are DDD's; light and dark follow the
+ * visitor's setting. The fallbacks after each token are the same DDD values,
+ * for the moment before the design system loads.
  */
 :root {
   color-scheme: light dark;
-  --bar-bg: #262626;
-  --bar-fg: #ffffff;
-  --page-bg: #ffffff;
-  --page-fg: #262626;
-  --muted: #595959;
-  --link: #1e407c;
-  --line: #d0d0d0;
-}
-@media (prefers-color-scheme: dark) {
-  :root {
-    --page-bg: #1b1b1b;
-    --page-fg: #ffffff;
-    --muted: #cfcfcf;
-    --link: #ffd100;
-    --line: #444444;
-  }
-}
-* {
-  box-sizing: border-box;
 }
 body {
   margin: 0;
-  background: var(--page-bg);
-  color: var(--page-fg);
-  font-family:
-    system-ui,
-    -apple-system,
-    "Segoe UI",
-    Roboto,
-    sans-serif;
-  font-size: 1.125rem;
-  line-height: 1.6;
+  background: light-dark(
+    var(--ddd-theme-default-white, #ffffff),
+    var(--ddd-theme-default-coalyGray, #262626)
+  );
+  color: light-dark(
+    var(--ddd-theme-default-coalyGray, #262626),
+    var(--ddd-theme-default-white, #ffffff)
+  );
+  font-family: var(--ddd-font-primary, "Roboto", sans-serif);
+  font-size: var(--ddd-font-size-4xs, 18px);
+  line-height: var(--ddd-lh-150, 150%);
 }
 a {
-  color: var(--link);
+  color: light-dark(
+    var(--ddd-theme-default-link, #005fa9),
+    var(--ddd-theme-default-linkLight, #cce9ff)
+  );
 }
 a:focus-visible,
 [tabindex="-1"]:focus-visible {
-  outline: 3px solid var(--link);
+  outline: var(--ddd-border-md, 3px solid) currentColor;
   outline-offset: 2px;
 }
-.bar {
-  background: var(--bar-bg);
-  color: var(--bar-fg);
-  padding: 0.75rem 1rem;
-}
-.bar .brand {
-  color: var(--bar-fg);
-  font-weight: 700;
-  text-decoration: none;
-}
-.bar .brand:focus-visible {
-  outline-color: var(--bar-fg);
-}
 main {
-  max-width: 44rem;
+  max-width: 48rem;
   margin: 0 auto;
-  padding: 1.5rem 1rem 3rem;
+  padding: var(--ddd-spacing-6, 24px) var(--ddd-spacing-4, 16px)
+    var(--ddd-spacing-12, 48px);
 }
 h1 {
-  font-size: 2rem;
+  font-family: var(--ddd-font-navigation, "Roboto Condensed", sans-serif);
+  font-size: var(--ddd-font-size-l, 40px);
+  font-weight: var(--ddd-font-weight-bold, 700);
   line-height: 1.2;
-  margin: 0.25rem 0 0.5rem;
+  margin: var(--ddd-spacing-1, 4px) 0 var(--ddd-spacing-2, 8px);
   overflow-wrap: anywhere;
 }
 h2 {
-  font-size: 1.25rem;
-  margin: 2rem 0 0.5rem;
+  font-family: var(--ddd-font-navigation, "Roboto Condensed", sans-serif);
+  font-size: var(--ddd-font-size-s, 24px);
+  margin: var(--ddd-spacing-8, 32px) 0 var(--ddd-spacing-2, 8px);
 }
 .eyebrow,
 .meta,
 .small {
-  color: var(--muted);
+  color: light-dark(
+    var(--ddd-theme-default-slateGray, #314d64),
+    var(--ddd-theme-default-limestoneLight, #e4e5e7)
+  );
 }
 .eyebrow {
   margin: 0;
-  font-weight: 600;
+  font-weight: var(--ddd-font-weight-bold, 700);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-size: var(--ddd-font-size-4xs, 16px);
 }
 .small {
-  font-size: 1rem;
-  border-top: 1px solid var(--line);
-  margin-top: 3rem;
-  padding-top: 1rem;
+  font-size: var(--ddd-font-size-4xs, 16px);
+  border-top: var(--ddd-border-xs, 1px solid)
+    light-dark(
+      var(--ddd-theme-default-limestoneGray, #a2aaad),
+      var(--ddd-theme-default-slateGray, #314d64)
+    );
+  margin-top: var(--ddd-spacing-12, 48px);
+  padding-top: var(--ddd-spacing-4, 16px);
 }
-#site-pages ul {
-  margin: 0.25rem 0;
-  padding-left: 1.5rem;
+.pages {
+  margin-bottom: var(--ddd-spacing-6, 24px);
+  border: var(--ddd-border-sm, 2px solid #e4e5e7);
+  border-radius: var(--ddd-radius-sm, 8px);
+  padding: var(--ddd-spacing-2, 8px) var(--ddd-spacing-4, 16px);
 }
-#site-pages li {
+.pages ul {
+  margin: var(--ddd-spacing-1, 4px) 0;
+  padding-inline-start: var(--ddd-spacing-6, 24px);
+}
+.pages li {
   overflow-wrap: anywhere;
 }
 #status:empty {
   display: none;
 }
 #status {
-  font-weight: 600;
+  font-weight: var(--ddd-font-weight-bold, 700);
+}
+#open-slot {
+  margin: var(--ddd-spacing-4, 16px) 0;
 }
 pre,
 code {
-  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
-  font-size: 0.95em;
+  font-family: var(--ddd-font-secondary, ui-monospace, monospace);
 }
 pre {
-  border: 1px solid var(--line);
-  padding: 0.75rem;
+  border: var(--ddd-border-sm, 2px solid #e4e5e7);
+  border-radius: var(--ddd-radius-sm, 8px);
+  padding: var(--ddd-spacing-3, 12px);
   overflow-x: auto;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
-}
-open-in-hax {
-  font-size: 1.125rem;
 }

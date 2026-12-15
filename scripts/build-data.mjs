@@ -42,7 +42,8 @@ const SOURCES = {
   elements: "https://webcomponents.hax.cloud/elements-catalog.json",
   haxcmsNodejs: "https://github.com/haxtheweb/haxcms-nodejs.git",
   learn: "https://learn.hax.cloud/",
-  hax: "https://hax.cloud/",
+  // hax.cloud redirects here
+  hax: "https://www.hax.cloud/",
   prawLlms: "https://raw.githubusercontent.com/haxtheweb/praw/main/llms.txt",
 };
 

@@ -20,7 +20,7 @@ These are the invariants a change must not break. The code repeats them where th
 - The page shows what arrived as text only (`textContent`); lint forbids writing `innerHTML` in `public/`.
 - The site goes only to the Make named in the page's `hax-make-origin` meta tag, after the person presses the button, and Make asks them again before it takes it. Make imports it through HAXcms's import route, which sanitizes it like any import.
 - The fragment is taken out of the address bar once read, so it is not copied into the handoff offer's generator address.
-- The pages are served with a Content-Security-Policy that allows scripts only from this origin and Make's, and forbids framing.
+- The pages are served with a Content-Security-Policy that allows scripts only from this origin, Make's and the HAX CDN (cdn.hax.cloud, for the DDD design system and HAX elements that draw the pages), and forbids framing.
 
 **Links point where they say.**
 

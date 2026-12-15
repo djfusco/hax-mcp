@@ -16,9 +16,7 @@
     <script type="module" src="./make.js"></script>
   </head>
   <body>
-    <header class="bar">
-      <a class="brand" href="/">HAX connector</a>
-    </header>
+    <hax-network-bar compact></hax-network-bar>
     <main id="main">
       <section id="loading" aria-labelledby="loading-heading">
         <h1 id="loading-heading">Getting your site ready…</h1>
@@ -31,17 +29,29 @@
         <p class="meta">
           <span id="site-count"></span><span id="site-theme"></span>
         </p>
-        <h2>Pages</h2>
-        <div id="site-pages"></div>
-        <h2>Open it in Make</h2>
-        <p>
-          Make is HAX in your browser: no account and nothing to install. The
-          button opens it in a new tab, and Make asks you before it takes the
-          site. After that you can edit every page, change the look and publish
-          it.
-        </p>
-        <div id="open-slot"></div>
-        <p id="status" role="status" aria-live="polite"></p>
+
+        <h2>Three steps to your own site</h2>
+        <ddd-steps-list current="2">
+          <ddd-steps-list-item step="1" title="Your assistant made the site">
+            <p>These are its pages. You can change all of them in Make.</p>
+            <div id="site-pages" class="pages"></div>
+          </ddd-steps-list-item>
+          <ddd-steps-list-item step="2" title="Open it in Make">
+            <p>
+              Make is HAX in your browser: no account and nothing to install.
+              The button opens it in a new tab, and Make asks you before it
+              takes the site.
+            </p>
+            <div id="open-slot"></div>
+            <p id="status" role="status" aria-live="polite"></p>
+          </ddd-steps-list-item>
+          <ddd-steps-list-item step="3" title="Make it yours">
+            <p>
+              Edit every page, change the look, and publish it when you're
+              ready. Your site saves to your computer or this browser.
+            </p>
+          </ddd-steps-list-item>
+        </ddd-steps-list>
       </section>
 
       <section id="problem" hidden aria-labelledby="problem-heading">

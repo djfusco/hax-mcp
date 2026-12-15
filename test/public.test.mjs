@@ -100,37 +100,38 @@ function contrast(a, b) {
   return (hi + 0.05) / (lo + 0.05);
 }
 
-test("page colors meet WCAG 2.2 AA contrast in light and dark mode", () => {
+test("page colors are DDD tokens that meet WCAG 2.2 AA contrast", () => {
   const css = fs.readFileSync(path.join(ROOT, "public", "page.css"), "utf8");
-  const blocks = css.split("@media (prefers-color-scheme: dark)");
-  const vars = (block) =>
-    Object.fromEntries(
-      [...block.matchAll(/--([a-z-]+):\s*(#[0-9a-f]{6})/g)].map((m) => [
-        m[1],
-        m[2],
-      ]),
+  // every color is a DDD token; a hex value only ever appears as the
+  // token's own fallback
+  for (const match of css.matchAll(/#[0-9a-f]{3,6}\b/gi)) {
+    const before = css.slice(Math.max(0, match.index - 60), match.index);
+    assert.match(
+      before,
+      /var\(--ddd-[A-Za-z0-9-]+,\s*[^,]*$/,
+      "bare color " + match[0],
     );
-  const light = vars(blocks[0]);
-  const dark = { ...light, ...vars(blocks[1].split("}\n}")[0]) };
-  for (const [mode, v] of [
-    ["light", light],
-    ["dark", dark],
-  ]) {
-    for (const fg of ["page-fg", "muted", "link"]) {
-      const ratio = contrast(v[fg], v["page-bg"]);
-      assert.ok(
-        ratio >= 4.5,
-        mode + " " + fg + " is " + ratio.toFixed(2) + ":1",
-      );
-    }
-    // the focus ring against the page (non-text contrast)
-    assert.ok(contrast(v.link, v["page-bg"]) >= 3, mode + " focus ring");
-    assert.ok(contrast(v["bar-fg"], v["bar-bg"]) >= 4.5, mode + " bar");
   }
-  // open-in-hax's own button (Make's colors): white text on #001e44; the
-  // button's edge against the page is its #001e44 fill on the light page
-  // and its white border (currentColor) on the dark one
-  assert.ok(contrast("#ffffff", "#001e44") >= 4.5);
-  assert.ok(contrast("#001e44", light["page-bg"]) >= 3);
-  assert.ok(contrast("#ffffff", dark["page-bg"]) >= 3);
+  // the pairs page.css uses (light-dark(light, dark)), with DDD's values
+  const DDD = {
+    white: "#ffffff",
+    coalyGray: "#262626",
+    link: "#005fa9",
+    linkLight: "#cce9ff",
+    slateGray: "#314d64",
+    limestoneLight: "#e4e5e7",
+  };
+  const pairs = [
+    ["text, light", "coalyGray", "white"],
+    ["text, dark", "white", "coalyGray"],
+    ["link, light", "link", "white"],
+    ["link, dark", "linkLight", "coalyGray"],
+    ["muted, light", "slateGray", "white"],
+    ["muted, dark", "limestoneLight", "coalyGray"],
+  ];
+  for (const [what, fg, bg] of pairs) {
+    assert.ok(css.includes("--ddd-theme-default-" + fg), what + " uses " + fg);
+    const ratio = contrast(DDD[fg], DDD[bg]);
+    assert.ok(ratio >= 4.5, what + " is " + ratio.toFixed(2) + ":1");
+  }
 });
