@@ -1,0 +1,7 @@
+name: "haxtheweb/mcp CodeQL config"
+
+# Tests run locally and in CI only and are not deployed; data/ is generated
+# JSON.
+paths-ignore:
+  - test/**
+  - data/**

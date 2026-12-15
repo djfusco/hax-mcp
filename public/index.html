@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>HAX connector: make HAX sites from your AI assistant</title>
+    <meta
+      name="description"
+      content="HAX's MCP connector. Ask your AI assistant for a website, course or portfolio and open it in HAX to keep editing and publish it."
+    />
+    <link rel="icon" href="/icon.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="stylesheet" href="/page.css" />
+    <link rel="llms" href="/llms.txt" title="LLM Content Map" />
+  </head>
+  <body>
+    <header class="bar">
+      <a class="brand" href="/">HAX connector</a>
+    </header>
+    <main id="main">
+      <h1>Make HAX sites from your AI assistant</h1>
+      <p>
+        The HAX connector lets an AI assistant that speaks the Model Context
+        Protocol (MCP), such as Claude, start a
+        <a href="https://haxtheweb.org/">HAX</a> site for you: a website, an
+        online course, a portfolio or a blog. The assistant writes the pages, or
+        picks one of HAX's starter sites, and gives you a link. The link opens
+        the site in <a href="https://browser.hax.cloud/">Make</a>, HAX in your
+        browser, where you keep editing and publish it. Make asks you before it
+        takes anything.
+      </p>
+
+      <h2>Connect it</h2>
+      <p>The connector's address:</p>
+      <pre><code>https://mcp.hax.cloud/mcp</code></pre>
+      <p>
+        In Claude, add it as a custom connector with that address. It needs no
+        account and no sign-in. Other MCP apps take the same address as a remote
+        (Streamable HTTP) server.
+      </p>
+
+      <h2>What it can do</h2>
+      <ul>
+        <li>
+          <strong>make_site</strong>: builds a site from pages the assistant
+          writes and gives you a link that opens it in Make.
+        </li>
+        <li>
+          <strong>list_skeletons</strong> and
+          <strong>start_from_skeleton</strong>: HAX's ready-made starter sites,
+          and a link that starts one in Make.
+        </li>
+        <li>
+          <strong>remix_site</strong>: a link that opens a published HAX site in
+          Make, so you can make your own copy.
+        </li>
+        <li>
+          <strong>search_elements</strong> and <strong>list_themes</strong>: the
+          blocks HAX pages are made of, and the looks HAX ships.
+        </li>
+        <li>
+          <strong>search_docs</strong>: tutorials on
+          <a href="https://learn.hax.cloud/">Learn HAX</a> and HAX's own
+          documents on <a href="https://hax.cloud/">hax.cloud</a>.
+        </li>
+        <li>
+          <strong>get_install_steps</strong>: running HAX in the browser, on
+          your computer or on a server.
+        </li>
+      </ul>
+      <p>
+        Every tool only reads or hands you a link. Nothing is created or changed
+        until you open a link and say yes in Make.
+      </p>
+
+      <p class="small">
+        Free and open source (Apache-2.0):
+        <a href="https://github.com/haxtheweb/mcp">source</a> ·
+        <a href="/privacy.html">privacy</a> ·
+        <a href="https://github.com/haxtheweb/issues/issues">report an issue</a>
+        · <a href="https://status.hax.cloud">service status</a>
+      </p>
+    </main>
+  </body>
+</html>

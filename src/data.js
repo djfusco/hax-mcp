@@ -1,0 +1,22 @@
+/**
+ * Copyright 2026 The Pennsylvania State University
+ * @license Apache-2.0, see LICENSE for full text.
+ */
+/*
+ * The snapshot data the tools answer from (scripts/build-data.mjs writes it
+ * at build time). Imported, not fetched, so a request never reaches out to
+ * another server.
+ */
+import elementsFile from "../data/elements.json" with { type: "json" };
+import skeletonsFile from "../data/skeletons.json" with { type: "json" };
+import themesFile from "../data/themes.json" with { type: "json" };
+import docsFile from "../data/docs.json" with { type: "json" };
+
+export const elements = elementsFile.elements;
+export const preferredElements = elementsFile.preferred;
+export const skeletons = skeletonsFile.skeletons;
+export const themes = themesFile.themes;
+export const docs = docsFile.docs;
+
+export const themeByElement = new Map(themes.map((t) => [t.element, t]));
+export const skeletonByName = new Map(skeletons.map((s) => [s.machineName, s]));

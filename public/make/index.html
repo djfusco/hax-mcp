@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Open your site in HAX</title>
+    <meta
+      name="description"
+      content="A site your AI assistant made with the HAX connector, ready to open in Make, HAX in your browser."
+    />
+    <meta name="robots" content="noindex" />
+    <!-- the Make this page hands sites to; a self-hosted copy changes it -->
+    <meta name="hax-make-origin" content="https://browser.hax.cloud" />
+    <link rel="icon" href="/icon.png" />
+    <link rel="stylesheet" href="/page.css" />
+    <script type="module" src="./make.js"></script>
+  </head>
+  <body>
+    <header class="bar">
+      <a class="brand" href="/">HAX connector</a>
+    </header>
+    <main id="main">
+      <section id="loading" aria-labelledby="loading-heading">
+        <h1 id="loading-heading">Getting your site ready…</h1>
+        <p>This takes a moment. Nothing is sent anywhere yet.</p>
+      </section>
+
+      <section id="ready" hidden aria-labelledby="site-title">
+        <p class="eyebrow">Your site is ready to open</p>
+        <h1 id="site-title"></h1>
+        <p class="meta">
+          <span id="site-count"></span><span id="site-theme"></span>
+        </p>
+        <h2>Pages</h2>
+        <div id="site-pages"></div>
+        <h2>Open it in Make</h2>
+        <p>
+          Make is HAX in your browser: no account and nothing to install. The
+          button opens it in a new tab, and Make asks you before it takes the
+          site. After that you can edit every page, change the look and publish
+          it.
+        </p>
+        <div id="open-slot"></div>
+        <p id="status" role="status" aria-live="polite"></p>
+      </section>
+
+      <section id="problem" hidden aria-labelledby="problem-heading">
+        <h1 id="problem-heading" tabindex="-1">This site can't be opened</h1>
+        <p id="problem-message"></p>
+        <ul id="problem-details" hidden></ul>
+      </section>
+
+      <p class="small">
+        The site travels inside the link you opened and is put together in this
+        tab. The HAX connector never receives or keeps it.
+        <a href="/privacy.html">Privacy</a>
+      </p>
+    </main>
+  </body>
+</html>

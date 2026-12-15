@@ -1,0 +1,327 @@
+{
+  "source": "https://github.com/haxtheweb/haxcms-nodejs.git",
+  "skeletons": [
+    {
+      "machineName": "online-course",
+      "title": "Online Course",
+      "description": "An online course on the Clean One theme, shown as a short orientation lesson that teaches learners how to find their way around a HAX site and edit a page.",
+      "category": [
+        "Course"
+      ],
+      "tags": [
+        "online",
+        "lesson",
+        "orientation"
+      ],
+      "theme": "clean-one",
+      "image": "https://cdn.hax.cloud/cdn/build/es6/node_modules/@haxtheweb/haxcms-elements/lib/theme-screenshots/theme-clean-one-thumb.jpg",
+      "pages": [
+        "Start Here",
+        "Lesson 1: Finding Your Way Around HAX"
+      ],
+      "priority": -2
+    },
+    {
+      "machineName": "blog",
+      "title": "Blog",
+      "description": "A blog starter on the Clean One theme: posts, a journal, topic pages, about and contact, shown with a sample coffee blog.",
+      "category": [
+        "Website",
+        "Blog"
+      ],
+      "tags": [
+        "blog",
+        "journal",
+        "writing"
+      ],
+      "theme": "clean-one",
+      "image": "https://cdn.hax.cloud/cdn/build/es6/node_modules/@haxtheweb/haxcms-elements/lib/theme-screenshots/theme-clean-one-thumb.jpg",
+      "pages": [
+        "Daily Roast: Bean Edition",
+        "The Coffee Compass: Types & Profiles",
+        "Coffee Talk",
+        "The Sourcing",
+        "The Journal",
+        "About",
+        "Contact"
+      ],
+      "priority": -1
+    },
+    {
+      "machineName": "art-portfolio",
+      "title": "Art Portfolio",
+      "description": "An artist portfolio on the Clean Portfolio theme: artist statement, featured works, two series and a contact page for commissions.",
+      "category": [
+        "Website",
+        "Portfolio"
+      ],
+      "tags": [
+        "art",
+        "gallery",
+        "portfolio"
+      ],
+      "theme": "clean-portfolio-theme",
+      "image": "https://cdn.hax.cloud/cdn/build/es6/node_modules/@haxtheweb/haxcms-elements/lib/theme-screenshots/theme-clean-portfolio-theme-thumb.jpg",
+      "pages": [
+        "Aurelian Knox",
+        "Gallery: Featured Works",
+        "Gallery: Series One",
+        "Gallery: Series Two",
+        "Contact & Commissions"
+      ],
+      "priority": 0
+    },
+    {
+      "machineName": "club-website",
+      "title": "Club Website",
+      "description": "A website for a student club or organization on the Polaris Flex theme: about, events, a blog and a way to join, shown with a sample book club.",
+      "category": [
+        "Website",
+        "Organization",
+        "Blog"
+      ],
+      "tags": [
+        "club",
+        "organization",
+        "community"
+      ],
+      "theme": "polaris-flex-theme",
+      "image": "https://cdn.hax.cloud/cdn/build/es6/node_modules/@haxtheweb/haxcms-elements/lib/theme-screenshots/theme-polaris-flex-theme-thumb.jpg",
+      "pages": [
+        "Welcome to Roaring Readers",
+        "About the Club",
+        "Events & Meetings",
+        "Blog",
+        "Join & Contact"
+      ],
+      "priority": 0
+    },
+    {
+      "machineName": "department",
+      "title": "Department or Office",
+      "description": "A website for a university department, office or center on the Polaris Flex Sidebar theme: about, services, people, news, contact and a privacy page, shown with a sample learning design office.",
+      "category": [
+        "Website",
+        "Organization"
+      ],
+      "tags": [
+        "department",
+        "office",
+        "organization",
+        "university"
+      ],
+      "theme": "polaris-flex-sidebar",
+      "image": "https://cdn.hax.cloud/cdn/build/es6/node_modules/@haxtheweb/haxcms-elements/lib/theme-screenshots/theme-polaris-flex-sidebar-thumb.jpg",
+      "pages": [
+        "Office of Learning Design",
+        "About",
+        "Services",
+        "People",
+        "News",
+        "Contact",
+        "Privacy"
+      ],
+      "priority": 0
+    },
+    {
+      "machineName": "isc-graduate-portfolio",
+      "title": "ISC Graduate Portfolio",
+      "description": "A graduate competency portfolio on the Clean Portfolio theme: About Me, Competencies, three domains, Specialization and Publications.",
+      "category": [
+        "Website",
+        "Portfolio",
+        "Resume"
+      ],
+      "tags": [
+        "portfolio",
+        "graduate",
+        "competencies"
+      ],
+      "theme": "clean-portfolio-theme",
+      "image": "https://cdn.hax.cloud/cdn/build/es6/node_modules/@haxtheweb/haxcms-elements/lib/theme-screenshots/theme-clean-portfolio-theme-thumb.jpg",
+      "pages": [
+        "About Me",
+        "Competencies",
+        "Specialization",
+        "Publications"
+      ],
+      "priority": 0
+    },
+    {
+      "machineName": "portfolio",
+      "title": "Portfolio",
+      "description": "A professional portfolio on the Glossy Portfolio theme: summary, projects, experience, education and certifications, and contact.",
+      "category": [
+        "Website",
+        "Portfolio",
+        "Resume"
+      ],
+      "tags": [
+        "portfolio",
+        "career",
+        "professional"
+      ],
+      "theme": "glossy-portfolio-theme",
+      "image": "https://cdn.hax.cloud/cdn/build/es6/node_modules/@haxtheweb/haxcms-elements/lib/theme-screenshots/theme-glossy-portfolio-theme-thumb.jpg",
+      "pages": [
+        "Jordan Reyes",
+        "Professional Summary",
+        "Projects",
+        "Professional Experience",
+        "Education & Certifications",
+        "Contact"
+      ],
+      "priority": 0
+    },
+    {
+      "machineName": "resume-journey",
+      "title": "Resume Journey",
+      "description": "A resume told as a journey on the Journey theme: education, experience, projects, skills and a way to reach out.",
+      "category": [
+        "Website",
+        "Resume",
+        "Portfolio"
+      ],
+      "tags": [
+        "resume",
+        "career",
+        "skills"
+      ],
+      "theme": "journey-theme",
+      "image": "https://cdn.hax.cloud/cdn/build/es6/node_modules/@haxtheweb/haxcms-elements/lib/theme-screenshots/theme-journey-theme-thumb.jpg",
+      "pages": [
+        "Education",
+        "Related Experience",
+        "Personal Projects",
+        "Skills & Tools",
+        "Reach Out"
+      ],
+      "priority": 0
+    },
+    {
+      "machineName": "writing",
+      "title": "Writing",
+      "description": "Nothing but the writing: a home page of recent posts, plain post pages and an archive by year.",
+      "category": [
+        "Website",
+        "Blog"
+      ],
+      "tags": [
+        "blog",
+        "writing",
+        "posts",
+        "minimal"
+      ],
+      "theme": "writing-theme",
+      "image": "https://cdn.hax.cloud/cdn/build/es6/node_modules/@haxtheweb/haxcms-elements/lib/theme-screenshots/theme-writing-theme-thumb.jpg",
+      "pages": [
+        "Home",
+        "About",
+        "Archive",
+        "Posts",
+        "Contact"
+      ],
+      "priority": 0
+    },
+    {
+      "machineName": "academic",
+      "title": "Academic",
+      "description": "A research group or scholar site on the al-folio theme: about, publications by year, projects, teaching, people and contact, shown with a sample coastal ecology lab.",
+      "category": [
+        "Website",
+        "Research",
+        "Portfolio"
+      ],
+      "tags": [
+        "academic",
+        "research",
+        "publications",
+        "lab"
+      ],
+      "theme": "al-folio-theme",
+      "image": "https://cdn.hax.cloud/cdn/build/es6/node_modules/@haxtheweb/haxcms-elements/lib/theme-screenshots/theme-al-folio-theme-thumb.jpg",
+      "pages": [
+        "About",
+        "Publications",
+        "Projects",
+        "Teaching",
+        "People",
+        "Contact",
+        "Privacy"
+      ],
+      "priority": 10
+    },
+    {
+      "machineName": "audio-tour",
+      "title": "Audio tour",
+      "description": "A phone-first audio tour app on the Pocket theme: tours made of stops, a recording on every stop, and one playlist of every recording, shown with two sample walking tours.",
+      "category": [
+        "App"
+      ],
+      "tags": [
+        "audio",
+        "tour",
+        "app",
+        "walking",
+        "playlist"
+      ],
+      "theme": "pocket-theme",
+      "image": "https://cdn.hax.cloud/cdn/build/es6/node_modules/@haxtheweb/haxcms-elements/lib/theme-screenshots/theme-pocket-theme-thumb.jpg",
+      "pages": [
+        "Welcome",
+        "Tours",
+        "About"
+      ],
+      "priority": 10
+    },
+    {
+      "machineName": "docs",
+      "title": "Documentation",
+      "description": "A documentation site on the HAXma theme, shown documenting the HAX command line tool (HAX create).",
+      "category": [
+        "Website",
+        "Documentation"
+      ],
+      "tags": [
+        "docs",
+        "developer",
+        "reference"
+      ],
+      "theme": "haxma-theme",
+      "image": "https://cdn.hax.cloud/cdn/build/es6/node_modules/@haxtheweb/haxcms-elements/lib/theme-screenshots/theme-haxma-theme-thumb.jpg",
+      "pages": [
+        "Project Overview",
+        "Getting Started with HAX create",
+        "Commands & Options"
+      ],
+      "priority": 10
+    },
+    {
+      "machineName": "landing-page",
+      "title": "Landing Page",
+      "description": "A landing page for a small business or product on the AstroWind theme: a home page that sells, services, pricing, about, contact and a privacy page, shown with a sample bike repair shop.",
+      "category": [
+        "Website",
+        "Landing page",
+        "Organization"
+      ],
+      "tags": [
+        "landing",
+        "business",
+        "marketing",
+        "services"
+      ],
+      "theme": "astrowind-theme",
+      "image": "https://cdn.hax.cloud/cdn/build/es6/node_modules/@haxtheweb/haxcms-elements/lib/theme-screenshots/theme-astrowind-theme-thumb.jpg",
+      "pages": [
+        "Home",
+        "Services",
+        "Pricing",
+        "About",
+        "Contact",
+        "Privacy"
+      ],
+      "priority": 10
+    }
+  ]
+}

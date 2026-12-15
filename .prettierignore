@@ -1,0 +1,7 @@
+node_modules/
+.haxcms-nodejs/
+.vercel/
+package-lock.json
+LICENSE
+data/
+public/.well-known/

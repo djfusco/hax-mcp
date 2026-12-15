@@ -1,0 +1,960 @@
+{
+  "sources": [
+    "https://learn.hax.cloud/",
+    "https://hax.cloud/",
+    "https://raw.githubusercontent.com/haxtheweb/praw/main/llms.txt"
+  ],
+  "docs": [
+    {
+      "site": "learn",
+      "title": "Start Here",
+      "url": "https://learn.hax.cloud/start-here",
+      "summary": "New to HAX? You're in the right place. Learn HAX organizes everything you need to get productive — from your first orientation video to deep reference on every block in the editor.",
+      "tags": [
+        "beginner",
+        "content-author",
+        "site-builder",
+        "creator",
+        "developer",
+        "onboarding"
+      ]
+    },
+    {
+      "site": "learn",
+      "title": "Cat — Content Author",
+      "url": "https://learn.hax.cloud/start-here/cat",
+      "summary": "Web content author, knows some HTML Cat has used the web and understands HTML but doesn't write it well enough to feel confident.",
+      "tags": [
+        "beginner",
+        "content-author",
+        "authoring",
+        "blocks"
+      ]
+    },
+    {
+      "site": "learn",
+      "title": "Chuck — Site Builder",
+      "url": "https://learn.hax.cloud/start-here/chuck",
+      "summary": "Site builder, can write HTML / CSS / JavaScript Chuck is a site builder.",
+      "tags": [
+        "beginner",
+        "site-builder",
+        "dashboard",
+        "settings",
+        "pages-structure"
+      ]
+    },
+    {
+      "site": "learn",
+      "title": "Sven — Creator",
+      "url": "https://learn.hax.cloud/start-here/sven",
+      "summary": "Artist, student without web fundamentals Sven is a student studying to be an artist.",
+      "tags": [
+        "beginner",
+        "creator",
+        "authoring",
+        "media"
+      ]
+    },
+    {
+      "site": "learn",
+      "title": "Luna — Developer",
+      "url": "https://learn.hax.cloud/start-here/luna",
+      "summary": "Front-end developer Luna has written JavaScript for over a decade.",
+      "tags": [
+        "developer",
+        "onboarding",
+        "reference"
+      ]
+    },
+    {
+      "site": "learn",
+      "title": "Dashboard & Site Basics",
+      "url": "https://learn.hax.cloud/tutorial-library/dashboard-site-basics",
+      "summary": "This section includes the following pages: HAXcms Dashboard Site Admin Settings Dashboard System Settings Dashboard",
+      "tags": [
+        "beginner",
+        "site-builder",
+        "content-author",
+        "dashboard",
+        "settings"
+      ]
+    },
+    {
+      "site": "learn",
+      "title": "HAXcms Dashboard",
+      "url": "https://learn.hax.cloud/tutorial-library/dashboard-site-basics/haxcms-dashboard",
+      "summary": "How to Create an Online Course in HAXcms ---------------------------------------- Prerequisites ------------- Ensure you have access to the HAXCMS dashboard.",
+      "tags": [
+        "beginner",
+        "site-builder",
+        "content-author",
+        "dashboard"
+      ]
+    },
+    {
+      "site": "learn",
+      "title": "Site Admin Settings Dashboard",
+      "url": "https://learn.hax.cloud/tutorial-library/dashboard-site-basics/site-admin-settings-dashboard",
+      "summary": "Exploring and Customizing HAX Site Settings ------------------------------------------- Prerequisites ------------- Before diving into your HAX site settings, ensure you have administrator access to the content management system.",
+      "tags": [
+        "beginner",
+        "site-builder",
+        "settings",
+        "dashboard"
+      ]
+    },
+    {
+      "site": "learn",
+      "title": "System Settings Dashboard",
+      "url": "https://learn.hax.cloud/tutorial-library/dashboard-site-basics/system-settings-dashboard",
+      "summary": "How to Configure System Settings in HAXcms ------------------------------------------ Prerequisites ------------- Before you begin, make sure you have administrator access to your HAXcms dashboard.",
+      "tags": [
+        "beginner",
+        "site-builder",
+        "settings",
+        "dashboard"
+      ]
+    },
+    {
+      "site": "learn",
+      "title": "Create a New Page",
+      "url": "https://learn.hax.cloud/tutorial-library/creating-structuring-content/create-a-new-page",
+      "summary": "How to Create and Manage Pages in HAX ------------------------------------- Prerequisites ------------- Before you begin, make sure you have access to HAX and are logged into your account.",
+      "tags": [
+        "beginner",
+        "content-author",
+        "pages-structure",
+        "authoring"
+      ]
+    },
+    {
+      "site": "learn",
+      "title": "Edit a Page",
+      "url": "https://learn.hax.cloud/tutorial-library/editing-authoring/edit-a-page",
+      "summary": "How to Edit a Page in HACS: Step-by-Step Tutorial ------------------------------------------------- Prerequisites ------------- Permissions: You need editing rights for the page you wish to modify.",
+      "tags": [
+        "beginner",
+        "content-author",
+        "creator",
+        "editing",
+        "authoring"
+      ]
+    },
+    {
+      "site": "learn",
+      "title": "Adding Video Blocks",
+      "url": "https://learn.hax.cloud/tutorial-library/working-with-media/adding-video-blocks",
+      "summary": "How to Add Video to Your Page: Multiple Methods Explained --------------------------------------------------------- Prerequisites ------------- Before you start, ensure you have editing access to the page.",
+      "tags": [
+        "beginner",
+        "content-author",
+        "creator",
+        "media",
+        "video",
+        "blocks"
+      ]
+    },
+    {
+      "site": "learn",
+      "title": "Reports",
+      "url": "https://learn.hax.cloud/tutorial-library/site-health-reports/reports",
+      "summary": "Reports (beta) provide a variety of ways to optimize the process of maintaining and discovering meaning in sites built with HAX.",
+      "tags": [
+        "beginner",
+        "site-builder",
+        "reports"
+      ]
+    },
+    {
+      "site": "learn",
+      "title": "Developer Onboarding",
+      "url": "https://learn.hax.cloud/tutorial-library/developer-onboarding/developer-onboarding",
+      "summary": "Single source of truth: issues/CONTRIBUTING.md on GitHub. This page is the readable version of that guide.",
+      "tags": [
+        "developer",
+        "onboarding"
+      ]
+    },
+    {
+      "site": "learn",
+      "title": "Create Site from DOCX",
+      "url": "https://learn.hax.cloud/import-content/create-site-from-docx",
+      "summary": "How to Import a Website from a Word Document Using HAX ------------------------------------------------------ Prerequisites ------------- Word Document: Have your _.docx_ file ready for import.",
+      "tags": [
+        "beginner",
+        "content-author",
+        "site-builder",
+        "import-export",
+        "pages-structure"
+      ]
+    },
+    {
+      "site": "learn",
+      "title": "Instructional",
+      "url": "https://learn.hax.cloud/block-reference/instructional",
+      "summary": "This section includes the following pages: Math Question Types Self Check Stop Note Table Timeline",
+      "tags": [
+        "beginner",
+        "content-author",
+        "developer",
+        "reference",
+        "blocks"
+      ]
+    },
+    {
+      "site": "learn",
+      "title": "Math",
+      "url": "https://learn.hax.cloud/block-reference/instructional/math",
+      "summary": "To communicate about concepts in Mathematics a new form of expression language was required to translate chalkboard notation to the web.",
+      "tags": [
+        "beginner",
+        "content-author",
+        "developer",
+        "reference",
+        "blocks"
+      ]
+    },
+    {
+      "site": "learn",
+      "title": "Question Types",
+      "url": "https://learn.hax.cloud/block-reference/instructional/question-types",
+      "summary": "This section includes the following pages: Fill in the Blanks Mark the Words Matching / Drag and Drop Multiple Choice Short Answer Question Sorting Question Tagging Question True / False Question",
+      "tags": [
+        "beginner",
+        "content-author",
+        "developer",
+        "reference",
+        "blocks"
+      ]
+    },
+    {
+      "site": "learn",
+      "title": "Fill in the Blanks",
+      "url": "https://learn.hax.cloud/block-reference/instructional/question-types/fill-in-the-blanks",
+      "summary": "This question type allows the user to complete a sentance by answering in context of other written material.",
+      "tags": [
+        "beginner",
+        "content-author",
+        "developer",
+        "reference",
+        "blocks"
+      ]
+    },
+    {
+      "site": "learn",
+      "title": "Mark the Words",
+      "url": "https://learn.hax.cloud/block-reference/instructional/question-types/mark-the-words",
+      "summary": "Mark the Words allows you to write a sentence and have the user select individual words as solutions to the question.",
+      "tags": [
+        "beginner",
+        "content-author",
+        "developer",
+        "reference",
+        "blocks"
+      ]
+    },
+    {
+      "site": "learn",
+      "title": "Matching / Drag and Drop",
+      "url": "https://learn.hax.cloud/block-reference/instructional/question-types/matching-drag-and-drop",
+      "summary": "Matching question, often called a drag and drop, allows for setting drop targets to possible matching answers.",
+      "tags": [
+        "beginner",
+        "content-author",
+        "developer",
+        "reference",
+        "blocks"
+      ]
+    },
+    {
+      "site": "learn",
+      "title": "Multiple Choice",
+      "url": "https://learn.hax.cloud/block-reference/instructional/question-types/multiple-choice",
+      "summary": "When reading content or processing a lecture, it's a good idea to stop and ask the user questions about what they experienced.",
+      "tags": [
+        "beginner",
+        "content-author",
+        "developer",
+        "reference",
+        "blocks"
+      ]
+    },
+    {
+      "site": "learn",
+      "title": "Short Answer Question",
+      "url": "https://learn.hax.cloud/block-reference/instructional/question-types/short-answer-question",
+      "summary": "Short answer supports multiple possible answers and is best utilized with single words for accuracy in user entry.",
+      "tags": [
+        "beginner",
+        "content-author",
+        "developer",
+        "reference",
+        "blocks"
+      ]
+    },
+    {
+      "site": "learn",
+      "title": "Sorting Question",
+      "url": "https://learn.hax.cloud/block-reference/instructional/question-types/sorting-question",
+      "summary": "Sorting questions can be used to make users place items in the correct order.",
+      "tags": [
+        "beginner",
+        "content-author",
+        "developer",
+        "reference",
+        "blocks"
+      ]
+    },
+    {
+      "site": "learn",
+      "title": "Tagging Question",
+      "url": "https://learn.hax.cloud/block-reference/instructional/question-types/tagging-question",
+      "summary": "Tagging questions allow for a drag and drop or click to select method of answering.",
+      "tags": [
+        "beginner",
+        "content-author",
+        "developer",
+        "reference",
+        "blocks"
+      ]
+    },
+    {
+      "site": "learn",
+      "title": "True / False Question",
+      "url": "https://learn.hax.cloud/block-reference/instructional/question-types/true-false-question",
+      "summary": "A simple question type that allows you to supply the question but the user only can pick between true and false.",
+      "tags": [
+        "beginner",
+        "content-author",
+        "developer",
+        "reference",
+        "blocks"
+      ]
+    },
+    {
+      "site": "learn",
+      "title": "Self Check",
+      "url": "https://learn.hax.cloud/block-reference/instructional/self-check",
+      "summary": "Sometimes after a video or reading a section of content we have a simple question that we want the user to ask themselves to reflect.",
+      "tags": [
+        "beginner",
+        "content-author",
+        "developer",
+        "reference",
+        "blocks"
+      ]
+    },
+    {
+      "site": "learn",
+      "title": "Stop Note",
+      "url": "https://learn.hax.cloud/block-reference/instructional/stop-note",
+      "summary": "There might be times when we've given out a lot of information to our users all at once, or perhaps there's a critical piece of detail we want to reemphasize before we move on.",
+      "tags": [
+        "beginner",
+        "content-author",
+        "developer",
+        "reference",
+        "blocks"
+      ]
+    },
+    {
+      "site": "learn",
+      "title": "Table",
+      "url": "https://learn.hax.cloud/block-reference/instructional/table",
+      "summary": "The effective sharing and display of large data tables helped build the web as we know it.",
+      "tags": [
+        "beginner",
+        "content-author",
+        "developer",
+        "reference",
+        "blocks"
+      ]
+    },
+    {
+      "site": "learn",
+      "title": "Timeline",
+      "url": "https://learn.hax.cloud/block-reference/instructional/timeline",
+      "summary": "Events happen in a sequence, but sometimes it's hard to convey the same meaning in pure written form.",
+      "tags": [
+        "beginner",
+        "content-author",
+        "developer",
+        "reference",
+        "blocks"
+      ]
+    },
+    {
+      "site": "learn",
+      "title": "3D Model",
+      "url": "https://learn.hax.cloud/block-reference/multimedia/3d-model",
+      "summary": "As unbelievable as it may be, with the modern web platform we can display advanced 3D models using the _3D Model_ block in HAX.",
+      "tags": [
+        "beginner",
+        "content-author",
+        "creator",
+        "reference",
+        "media",
+        "blocks"
+      ]
+    },
+    {
+      "site": "learn",
+      "title": "Collection List",
+      "url": "https://learn.hax.cloud/block-reference/layout/collection-list",
+      "summary": "A collection list is for organizing and automatically presenting \"Collection items\".",
+      "tags": [
+        "beginner",
+        "content-author",
+        "site-builder",
+        "reference",
+        "blocks"
+      ]
+    },
+    {
+      "site": "learn",
+      "title": "Club Websites",
+      "url": "https://learn.hax.cloud/using-hax-for/club-websites",
+      "summary": "Goal: Stand up a simple, maintainable website for a club, team, or community group — with a homepage, an outline of activities/pages, a way to show photos and meeting info, and no ongoing hosting lock-in.",
+      "tags": [
+        "beginner",
+        "site-builder",
+        "creator",
+        "concepts",
+        "pages-structure"
+      ]
+    },
+    {
+      "site": "learn",
+      "title": "Tutorial Library",
+      "url": "https://learn.hax.cloud/tutorial-library",
+      "summary": "This section includes the following pages: Dashboard & Site Basics Creating & Structuring Content Editing & Authoring Working with Media Site Health & Reports Developer Onboarding",
+      "tags": [
+        "beginner",
+        "content-author",
+        "site-builder",
+        "creator"
+      ]
+    },
+    {
+      "site": "learn",
+      "title": "Creating & Structuring Content",
+      "url": "https://learn.hax.cloud/tutorial-library/creating-structuring-content",
+      "summary": "This section includes the following pages: Create a New Page Reorder & Organize Pages Managing Course Structure",
+      "tags": [
+        "beginner",
+        "content-author",
+        "site-builder",
+        "pages-structure"
+      ]
+    },
+    {
+      "site": "learn",
+      "title": "Reorder & Organize Pages",
+      "url": "https://learn.hax.cloud/tutorial-library/creating-structuring-content/reorder-organize-pages",
+      "summary": "How to Reorganize Your Site Structure in HAX -------------------------------------------- Prerequisites ------------- Access to your site in HAX Basic familiarity with the HAX interface Before starting, make sure you have editing…",
+      "tags": [
+        "beginner",
+        "content-author",
+        "site-builder",
+        "pages-structure"
+      ]
+    },
+    {
+      "site": "learn",
+      "title": "Managing Course Structure",
+      "url": "https://learn.hax.cloud/tutorial-library/creating-structuring-content/managing-course-structure",
+      "summary": "The outline designer is an interface for bulk management of the site outline.",
+      "tags": [
+        "beginner",
+        "site-builder",
+        "content-author",
+        "pages-structure"
+      ]
+    },
+    {
+      "site": "learn",
+      "title": "Editing & Authoring",
+      "url": "https://learn.hax.cloud/tutorial-library/editing-authoring",
+      "summary": "This section includes the following pages: Edit a Page Adding Blocks Slash Commands",
+      "tags": [
+        "beginner",
+        "content-author",
+        "creator",
+        "editing",
+        "blocks",
+        "authoring"
+      ]
+    },
+    {
+      "site": "learn",
+      "title": "Adding Blocks",
+      "url": "https://learn.hax.cloud/tutorial-library/editing-authoring/adding-blocks",
+      "summary": "How to Use the Blocks Engine in HAX for Dynamic Content Creation ---------------------------------------------------------------- Prerequisites ------------- Before you begin, ensure you have access to the HAX editor and are familiar with…",
+      "tags": [
+        "beginner",
+        "content-author",
+        "creator",
+        "blocks",
+        "authoring"
+      ]
+    },
+    {
+      "site": "learn",
+      "title": "Slash Commands",
+      "url": "https://learn.hax.cloud/tutorial-library/editing-authoring/slash-commands",
+      "summary": "Mastering Slash Commands for Efficient Content Editing ------------------------------------------------------ Prerequisites ------------- Access to the content editor interface.",
+      "tags": [
+        "beginner",
+        "content-author",
+        "creator",
+        "slash-commands",
+        "authoring",
+        "blocks"
+      ]
+    },
+    {
+      "site": "learn",
+      "title": "Lay Out a Page",
+      "url": "https://learn.hax.cloud/tutorial-library/editing-authoring/lay-out-a-page",
+      "summary": "Arrange content you already have: columns, images beside text, galleries and playlists.",
+      "tags": []
+    },
+    {
+      "site": "learn",
+      "title": "Working with Media",
+      "url": "https://learn.hax.cloud/tutorial-library/working-with-media",
+      "summary": "This section includes the following pages: Adding Video Blocks Working with Images",
+      "tags": [
+        "beginner",
+        "content-author",
+        "creator",
+        "media"
+      ]
+    },
+    {
+      "site": "learn",
+      "title": "Working with Images",
+      "url": "https://learn.hax.cloud/tutorial-library/working-with-media/working-with-images",
+      "summary": "How to Work with Images in HAX: A Step-by-Step Guide ---------------------------------------------------- Prerequisites ------------- Access to HAX editing environment Some images or media files ready to use Basic familiarity with editing…",
+      "tags": [
+        "beginner",
+        "content-author",
+        "creator",
+        "media",
+        "images",
+        "blocks"
+      ]
+    },
+    {
+      "site": "learn",
+      "title": "Site Health & Reports",
+      "url": "https://learn.hax.cloud/tutorial-library/site-health-reports",
+      "summary": "This section includes the following pages: Reports",
+      "tags": [
+        "beginner",
+        "site-builder",
+        "reports"
+      ]
+    },
+    {
+      "site": "learn",
+      "title": "Developer Onboarding",
+      "url": "https://learn.hax.cloud/tutorial-library/developer-onboarding",
+      "summary": "This section includes the following pages: Developer Onboarding",
+      "tags": [
+        "developer",
+        "onboarding"
+      ]
+    },
+    {
+      "site": "learn",
+      "title": "XLSX Data Table and Site Import",
+      "url": "https://learn.hax.cloud/import-content/xlsx-data-table-and-site-import",
+      "summary": "How to Import an XLSX File as a Data Table and Build a Site in HAXcms --------------------------------------------------------------------- Prerequisites ------------- Ensure you have access to HAXcms and permission to edit pages.",
+      "tags": [
+        "beginner",
+        "content-author",
+        "site-builder",
+        "import-export",
+        "pages-structure"
+      ]
+    },
+    {
+      "site": "learn",
+      "title": "Multimedia",
+      "url": "https://learn.hax.cloud/block-reference/multimedia",
+      "summary": "This section includes the following pages: 3D Model GIF Player Inline Audio Video Player Media Playlist Image Gallery",
+      "tags": [
+        "beginner",
+        "content-author",
+        "creator",
+        "developer",
+        "reference",
+        "media",
+        "blocks"
+      ]
+    },
+    {
+      "site": "learn",
+      "title": "GIF Player",
+      "url": "https://learn.hax.cloud/block-reference/multimedia/gif-player",
+      "summary": "Did you know that the default behavior of the web is to play .gif files automatically if they are added to websites?",
+      "tags": [
+        "beginner",
+        "content-author",
+        "creator",
+        "reference",
+        "media",
+        "blocks"
+      ]
+    },
+    {
+      "site": "learn",
+      "title": "Inline Audio",
+      "url": "https://learn.hax.cloud/block-reference/multimedia/inline-audio",
+      "summary": "The Inline audio block is a unique method of presenting material.",
+      "tags": [
+        "beginner",
+        "content-author",
+        "creator",
+        "reference",
+        "media",
+        "blocks"
+      ]
+    },
+    {
+      "site": "learn",
+      "title": "Video Player",
+      "url": "https://learn.hax.cloud/block-reference/multimedia/video-player",
+      "summary": "The standard HAX video player has support for a variety of options that you can watch in this video about adding the video player to your content Youtube / Vimeo / mp4 embedding VTT / transcription track that generates closed captions and…",
+      "tags": [
+        "beginner",
+        "content-author",
+        "creator",
+        "reference",
+        "media",
+        "video",
+        "blocks"
+      ]
+    },
+    {
+      "site": "learn",
+      "title": "Media Playlist",
+      "url": "https://learn.hax.cloud/block-reference/multimedia/media-playlist",
+      "summary": "Media playlist is a rich multimedia container for organizing video and audio content into a navigable player layout with a sidebar playlist.",
+      "tags": [
+        "beginner",
+        "content-author",
+        "creator",
+        "reference",
+        "media",
+        "blocks"
+      ]
+    },
+    {
+      "site": "learn",
+      "title": "Image Gallery",
+      "url": "https://learn.hax.cloud/block-reference/multimedia/image-gallery",
+      "summary": "Image gallery is a flexible container for displaying images in grid, masonry, or gallery layouts with lightbox support.",
+      "tags": [
+        "beginner",
+        "content-author",
+        "creator",
+        "reference",
+        "media",
+        "images",
+        "blocks"
+      ]
+    },
+    {
+      "site": "learn",
+      "title": "Column Layout",
+      "url": "https://learn.hax.cloud/block-reference/layout/column-layout",
+      "summary": "Presenting material side by side can help the user scan and experience parts of material like they would expect to find in a well laid out book page.",
+      "tags": [
+        "beginner",
+        "content-author",
+        "site-builder",
+        "reference",
+        "blocks"
+      ]
+    },
+    {
+      "site": "learn",
+      "title": "Portfolios",
+      "url": "https://learn.hax.cloud/using-hax-for/portfolios",
+      "summary": "Goal: Build a portfolio that shows off your work — art, writing, music, or projects — in a site you control and can take with you, without depending on a platform that might disappear.",
+      "tags": [
+        "beginner",
+        "creator",
+        "content-author",
+        "concepts",
+        "media"
+      ]
+    },
+    {
+      "site": "learn",
+      "title": "Import Content",
+      "url": "https://learn.hax.cloud/import-content",
+      "summary": "This section includes the following pages: Create Site from DOCX XLSX Data Table and Site Import Migrate Data to HAX",
+      "tags": [
+        "beginner",
+        "content-author",
+        "site-builder",
+        "import-export"
+      ]
+    },
+    {
+      "site": "learn",
+      "title": "Migrate Data to HAX",
+      "url": "https://learn.hax.cloud/import-content/migrate-data-to-hax",
+      "summary": "HAX is easy to move content to because it is playing flat HTML files from a simple JSON based data structure.",
+      "tags": [
+        "beginner",
+        "content-author",
+        "site-builder",
+        "import-export"
+      ]
+    },
+    {
+      "site": "learn",
+      "title": "Layout",
+      "url": "https://learn.hax.cloud/block-reference/layout",
+      "summary": "This section includes the following pages: Collection List Column Layout Learning Component Play List",
+      "tags": [
+        "beginner",
+        "content-author",
+        "site-builder",
+        "developer",
+        "reference",
+        "blocks"
+      ]
+    },
+    {
+      "site": "learn",
+      "title": "Learning Component",
+      "url": "https://learn.hax.cloud/block-reference/layout/learning-component",
+      "summary": "Learning Component is a general 'grid' based element that has a simple visual way of consistently communicating aspects of a course.",
+      "tags": [
+        "beginner",
+        "content-author",
+        "developer",
+        "reference",
+        "blocks"
+      ]
+    },
+    {
+      "site": "learn",
+      "title": "Play List",
+      "url": "https://learn.hax.cloud/block-reference/layout/play-list",
+      "summary": "A play list can be used to organize images and other blocks in a simple slider / slide-show format.",
+      "tags": [
+        "beginner",
+        "content-author",
+        "creator",
+        "reference",
+        "blocks"
+      ]
+    },
+    {
+      "site": "learn",
+      "title": "Courses & Resumes",
+      "url": "https://learn.hax.cloud/using-hax-for/courses-and-resumes",
+      "summary": "Goal: Use HAX to author a course site or a structured resume/CV — an outline of pages with instructional content, assessments, and supporting media, or a cleanly outlined record of experience.",
+      "tags": [
+        "beginner",
+        "content-author",
+        "site-builder",
+        "concepts",
+        "pages-structure"
+      ]
+    },
+    {
+      "site": "learn",
+      "title": "Block Reference",
+      "url": "https://learn.hax.cloud/block-reference",
+      "summary": "This section includes the following pages: Instructional Multimedia Layout",
+      "tags": [
+        "beginner",
+        "content-author",
+        "creator",
+        "developer",
+        "reference",
+        "blocks"
+      ]
+    },
+    {
+      "site": "learn",
+      "title": "Using HAX For…",
+      "url": "https://learn.hax.cloud/using-hax-for",
+      "summary": "This section includes the following pages: Club Websites Portfolios Courses & Resumes",
+      "tags": [
+        "beginner",
+        "content-author",
+        "site-builder",
+        "creator",
+        "concepts"
+      ]
+    },
+    {
+      "site": "learn",
+      "title": "Troubleshooting & FAQ",
+      "url": "https://learn.hax.cloud/troubleshooting-faq",
+      "summary": "Stuck? HAX is a community project and there are a few fast ways to get help.",
+      "tags": [
+        "beginner",
+        "content-author",
+        "site-builder",
+        "creator",
+        "developer",
+        "troubleshooting"
+      ]
+    },
+    {
+      "site": "learn",
+      "title": "Release Notes",
+      "url": "https://learn.hax.cloud/release-notes",
+      "summary": "This page consolidates HAX release notes into one ongoing section fed by future releases.",
+      "tags": [
+        "beginner",
+        "site-builder",
+        "developer",
+        "releases"
+      ]
+    },
+    {
+      "site": "learn",
+      "title": "Arcade",
+      "url": "https://learn.hax.cloud/arcade",
+      "summary": "Learn the ideas behind HAX by playing. Each game takes a minute or two.",
+      "tags": []
+    },
+    {
+      "site": "learn",
+      "title": "Contribute",
+      "url": "https://learn.hax.cloud/contribute",
+      "summary": "Learn HAX is built from the HAX network, so the way to improve a tutorial is to improve the network, and the site follows.",
+      "tags": []
+    },
+    {
+      "site": "learn",
+      "title": "About",
+      "url": "https://learn.hax.cloud/about",
+      "summary": "What this site is and who makes it.",
+      "tags": []
+    },
+    {
+      "site": "learn",
+      "title": "Contact",
+      "url": "https://learn.hax.cloud/contact",
+      "summary": "How to reach the people who make HAX.",
+      "tags": []
+    },
+    {
+      "site": "learn",
+      "title": "Privacy",
+      "url": "https://learn.hax.cloud/privacy",
+      "summary": "What this site keeps about you, in plain words.",
+      "tags": []
+    },
+    {
+      "site": "praw",
+      "title": "WHY.md",
+      "url": "https://github.com/haxtheweb/praw/blob/main/WHY.md",
+      "summary": "why HAX exists, in Bryan Ollendyke's words",
+      "tags": []
+    },
+    {
+      "site": "praw",
+      "title": "WORLDVIEW.md",
+      "url": "https://github.com/haxtheweb/praw/blob/main/WORLDVIEW.md",
+      "summary": "what HAX believes; the seven community pillars, pillar checks for PRs, and the course ontology",
+      "tags": []
+    },
+    {
+      "site": "praw",
+      "title": "VOICE.md",
+      "url": "https://github.com/haxtheweb/praw/blob/main/VOICE.md",
+      "summary": "how HAX sounds; core message, audiences, signature lines, what the voice doesn't do",
+      "tags": []
+    },
+    {
+      "site": "praw",
+      "title": "METAPHORS.md",
+      "url": "https://github.com/haxtheweb/praw/blob/main/METAPHORS.md",
+      "summary": "metaphors and refrains for explaining HAX and PRAW (coarse to fine, the blur and the grid, fractal, vocabulary and grammar, \"With the right tools you can build anything.\") with accuracy notes",
+      "tags": []
+    },
+    {
+      "site": "praw",
+      "title": "FUTURE-TRAVELER.md",
+      "url": "https://github.com/haxtheweb/praw/blob/main/FUTURE-TRAVELER.md",
+      "summary": "the story of the Future Traveler, HAX's mascot and logo; what each part of him means, why he is drawn in every era, and the playful F.U.T.U.R.E. backronym for promos",
+      "tags": []
+    },
+    {
+      "site": "praw",
+      "title": "PLEDGES.md",
+      "url": "https://github.com/haxtheweb/praw/blob/main/PLEDGES.md",
+      "summary": "the community pledges (accessibility and empowerment, environmental impact, performance is access)",
+      "tags": []
+    },
+    {
+      "site": "praw",
+      "title": "WINS.md",
+      "url": "https://github.com/haxtheweb/praw/blob/main/WINS.md",
+      "summary": "sourced impact stories to cite (never funding amounts)",
+      "tags": []
+    },
+    {
+      "site": "praw",
+      "title": "impact/",
+      "url": "https://github.com/haxtheweb/praw/tree/main/impact",
+      "summary": "the data behind the wins (npm downloads, release velocity, merged PRs, SIIP timeline), refreshed with `node scripts/impact-stats.mjs`",
+      "tags": []
+    },
+    {
+      "site": "praw",
+      "title": "talks/",
+      "url": "https://github.com/haxtheweb/praw/tree/main/talks",
+      "summary": "notes and recordings of key talks",
+      "tags": []
+    },
+    {
+      "site": "praw",
+      "title": "ecosystem/",
+      "url": "https://github.com/haxtheweb/praw/tree/main/ecosystem",
+      "summary": "maps from the HAX ecosystem web to HEOSAT evidence (all 47 questions) and to the instructional design skills, their elements and pillars",
+      "tags": []
+    },
+    {
+      "site": "praw",
+      "title": "ecosystem/build/data/growth/",
+      "url": "https://github.com/haxtheweb/praw/tree/main/ecosystem/build/data/growth",
+      "summary": "the growth data layer: repositories, themes and elements over time, element dependencies, what each theme and element loads (gzipped) and monthly series; published at https://hax.cloud/data/growth/ with an OpenAPI description at https://hax.cloud/data/openapi.json",
+      "tags": []
+    },
+    {
+      "site": "praw",
+      "title": "status.hax.cloud",
+      "url": "https://status.hax.cloud",
+      "summary": "uptime checks every 15 minutes for both HAX CDNs and the network's sites",
+      "tags": []
+    },
+    {
+      "site": "praw",
+      "title": "summary.json",
+      "url": "https://raw.githubusercontent.com/haxtheweb/status/HEAD/history/summary.json",
+      "summary": "the same data, machine-readable (current status, uptime and response time per check); read it before concluding a HAX service is down",
+      "tags": []
+    },
+    {
+      "site": "praw",
+      "title": "Outage issues",
+      "url": "https://github.com/haxtheweb/status/issues",
+      "summary": "opened and closed automatically",
+      "tags": []
+    }
+  ]
+}

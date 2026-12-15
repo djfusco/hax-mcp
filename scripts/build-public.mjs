@@ -1,0 +1,85 @@
+#!/usr/bin/env node
+/**
+ * Copyright 2026 The Pennsylvania State University
+ * @license Apache-2.0, see LICENSE for full text.
+ */
+/*
+ * Writes public/.well-known/kit-supplier.json from data/themes.json: this
+ * server as a Kit supplier (https://github.com/haxtheweb/kit-schema), so
+ * Make's prompt can name it, show its icon and say what the site it is
+ * handing over can do. Each Kit is one HAX theme: make_site names the theme
+ * a site uses as the offer's kit id.
+ *
+ * PUBLIC_ORIGIN sets the addresses in it (default https://mcp.hax.cloud).
+ */
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
+
+export function kitSupplier(origin, themes) {
+  const base = new URL("/", origin).href;
+  return {
+    kitSupplier: 1,
+    identity: {
+      name: "HAX connector",
+      machineName: new URL(origin).host,
+      description:
+        "HAX's MCP connector: an AI assistant writes the pages you asked for, and you open the site in HAX to keep editing.",
+      icon: new URL("icon.png", base).href,
+      owner: "HAXTheWeb",
+      author: null,
+      url: base,
+      source: "https://github.com/haxtheweb/mcp",
+      terms: null,
+      privacy: new URL("privacy.html", base).href,
+      plans: null,
+    },
+    capabilities: {
+      // what people type goes through their AI assistant, not only their
+      // browser, so this is not claimed
+      buildsInBrowser: { available: false },
+      customCode: { available: false },
+      plugins: { available: false },
+      // the assistant may talk it through with the person, but the Kit
+      // itself asks nothing
+      choices: { available: false },
+    },
+    cost: "free",
+    kits: themes.map((theme) => ({
+      id: theme.element,
+      name: theme.name,
+      description: (
+        theme.description || "A HAX site on " + theme.name + "."
+      ).slice(0, 280),
+      icon: new URL("icon.png", base).href,
+      screenshot: null,
+      kind: "hosted",
+      url: base,
+      includes: {
+        theme: theme.element,
+        customCode: false,
+        plugins: [],
+        choices: false,
+      },
+    })),
+  };
+}
+
+if (process.argv[1] === fileURLToPath(import.meta.url)) {
+  const origin = process.env.PUBLIC_ORIGIN || "https://mcp.hax.cloud";
+  const { themes } = JSON.parse(
+    fs.readFileSync(path.join(ROOT, "data", "themes.json"), "utf8"),
+  );
+  const out = path.join(ROOT, "public", ".well-known", "kit-supplier.json");
+  fs.mkdirSync(path.dirname(out), { recursive: true });
+  fs.writeFileSync(
+    out,
+    JSON.stringify(kitSupplier(origin, themes), null, 2) + "\n",
+    "utf8",
+  );
+  process.stdout.write(
+    "[build-public] wrote public/.well-known/kit-supplier.json\n",
+  );
+}

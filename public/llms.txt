@@ -1,0 +1,20 @@
+# HAX connector
+
+> HAX's MCP server (Model Context Protocol, Streamable HTTP, no sign-in) at https://mcp.hax.cloud/mcp. It lets an AI assistant search HAX's elements, themes, starter sites and docs, and hand people a link that opens a new HAX site in Make (https://browser.hax.cloud/), HAX in the browser.
+
+## Tools
+
+- make_site: build a HAX site from pages you write (HTML) and return a link that opens it in Make. The person is asked in Make before anything is created.
+- list_skeletons, start_from_skeleton: HAX's starter sites, and a link that starts one in Make.
+- remix_site: a link that opens a published HAX site in Make's import.
+- search_elements: HAX web components by what they do.
+- list_themes: the themes HAX ships.
+- search_docs: Learn HAX tutorials and PRAW (hax.cloud) documents.
+- get_install_steps: running HAX in the browser, locally or on a server.
+
+## More
+
+- [Source](https://github.com/haxtheweb/mcp)
+- [Privacy](https://mcp.hax.cloud/privacy.html)
+- [Kit supplier definition](https://mcp.hax.cloud/.well-known/kit-supplier.json)
+- [Issues](https://github.com/haxtheweb/issues/issues)

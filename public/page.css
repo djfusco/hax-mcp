@@ -1,0 +1,119 @@
+/*
+ * Shared styles for the connector's pages. Colors match Make's bar
+ * (browser.hax.cloud); every text color meets WCAG 2.2 AA contrast on its
+ * background in light and dark mode (test/contrast.test.mjs checks them).
+ */
+:root {
+  color-scheme: light dark;
+  --bar-bg: #262626;
+  --bar-fg: #ffffff;
+  --page-bg: #ffffff;
+  --page-fg: #262626;
+  --muted: #595959;
+  --link: #1e407c;
+  --line: #d0d0d0;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page-bg: #1b1b1b;
+    --page-fg: #ffffff;
+    --muted: #cfcfcf;
+    --link: #ffd100;
+    --line: #444444;
+  }
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: var(--page-bg);
+  color: var(--page-fg);
+  font-family:
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    Roboto,
+    sans-serif;
+  font-size: 1.125rem;
+  line-height: 1.6;
+}
+a {
+  color: var(--link);
+}
+a:focus-visible,
+[tabindex="-1"]:focus-visible {
+  outline: 3px solid var(--link);
+  outline-offset: 2px;
+}
+.bar {
+  background: var(--bar-bg);
+  color: var(--bar-fg);
+  padding: 0.75rem 1rem;
+}
+.bar .brand {
+  color: var(--bar-fg);
+  font-weight: 700;
+  text-decoration: none;
+}
+.bar .brand:focus-visible {
+  outline-color: var(--bar-fg);
+}
+main {
+  max-width: 44rem;
+  margin: 0 auto;
+  padding: 1.5rem 1rem 3rem;
+}
+h1 {
+  font-size: 2rem;
+  line-height: 1.2;
+  margin: 0.25rem 0 0.5rem;
+  overflow-wrap: anywhere;
+}
+h2 {
+  font-size: 1.25rem;
+  margin: 2rem 0 0.5rem;
+}
+.eyebrow,
+.meta,
+.small {
+  color: var(--muted);
+}
+.eyebrow {
+  margin: 0;
+  font-weight: 600;
+}
+.small {
+  font-size: 1rem;
+  border-top: 1px solid var(--line);
+  margin-top: 3rem;
+  padding-top: 1rem;
+}
+#site-pages ul {
+  margin: 0.25rem 0;
+  padding-left: 1.5rem;
+}
+#site-pages li {
+  overflow-wrap: anywhere;
+}
+#status:empty {
+  display: none;
+}
+#status {
+  font-weight: 600;
+}
+pre,
+code {
+  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  font-size: 0.95em;
+}
+pre {
+  border: 1px solid var(--line);
+  padding: 0.75rem;
+  overflow-x: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+open-in-hax {
+  font-size: 1.125rem;
+}
