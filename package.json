@@ -1,0 +1,53 @@
+{
+  "name": "@haxtheweb/mcp",
+  "version": "0.1.0",
+  "description": "HAX connector: a remote MCP server (mcp.hax.cloud) that searches HAX and hands new sites to Make (browser.hax.cloud)",
+  "scripts": {
+    "build": "node scripts/build-data.mjs && node scripts/build-public.mjs",
+    "build:data": "node scripts/build-data.mjs",
+    "build:public": "node scripts/build-public.mjs",
+    "test": "node --test test/*.test.mjs",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "precheck": "npm run format:check && npm run lint && npm test",
+    "serve": "node scripts/serve.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/haxtheweb/mcp.git"
+  },
+  "author": "HAXTheWeb core team",
+  "license": "Apache-2.0",
+  "bugs": {
+    "url": "https://github.com/haxtheweb/issues/issues"
+  },
+  "homepage": "https://mcp.hax.cloud/",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@haxtheweb/kit-schema": "^26.12.0",
+    "ajv": "^8.20.0",
+    "ajv-formats": "^3.0.1",
+    "eslint": "^10.17.0",
+    "eslint-config-prettier": "^10.2.0",
+    "globals": "^17.15.0",
+    "prettier": "^3.10.3"
+  },
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=22"
+  },
+  "keywords": [
+    "hax",
+    "haxtheweb",
+    "mcp",
+    "model-context-protocol",
+    "haxcms"
+  ]
+}

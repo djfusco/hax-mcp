@@ -1,0 +1,555 @@
+/**
+ * Copyright 2026 The Pennsylvania State University
+ * @license Apache-2.0, see LICENSE for full text.
+ */
+/*
+ * The HAX MCP server: its tools, built fresh for each request (the HTTP
+ * transport is stateless, see api/mcp.js).
+ *
+ * Rules every tool keeps:
+ * - Nothing is changed anywhere. Tools answer from the snapshot data
+ *   (src/data.js) or return a link; the person acts on a link themselves,
+ *   and Make asks them before it takes anything.
+ * - No tool fetches anything, so no input can make this server reach out
+ *   to another address.
+ * - Every tool declares its annotations: read-only, not destructive, closed
+ *   world.
+ */
+import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
+import { z } from "zod";
+import {
+  docs,
+  elements,
+  preferredElements,
+  skeletonByName,
+  skeletons,
+  themeByElement,
+  themes,
+} from "./data.js";
+import { rank } from "./search.js";
+import {
+  DEFAULT_THEME,
+  LIMITS,
+  SiteInputError,
+  buildSite,
+  makeLink,
+  machineName,
+} from "./site.js";
+
+export const SERVER_NAME = "hax";
+export const SERVER_VERSION = "0.1.0";
+export const DEFAULT_PUBLIC_ORIGIN = "https://mcp.hax.cloud";
+export const DEFAULT_MAKE_ORIGIN = "https://browser.hax.cloud";
+const GALLERY = "https://webcomponents.hax.cloud/";
+
+const INSTRUCTIONS = [
+  "HAX (haxtheweb.org) is a free, open source way to build websites, courses and portfolios out of accessible web components.",
+  "Make (browser.hax.cloud) runs HAX entirely in the person's browser: no account, nothing to install, and sites save to their own computer or browser.",
+  "To start someone's site: call list_skeletons and start_from_skeleton for a ready-made starter, or write the pages yourself and call make_site, using list_themes for the look and search_elements for HAX blocks to use in the page HTML.",
+  "Both return a link for the person to open. Give it to them as a link. Make asks them before it takes the site, so nothing is made until they agree.",
+  "search_docs finds Learn HAX tutorials and PRAW, HAX's own documents (why it exists, its pillars, its rules). get_install_steps covers installing HAX to run on their own machine or server.",
+].join(" ");
+
+const READ_ONLY = {
+  readOnlyHint: true,
+  destructiveHint: false,
+  idempotentHint: true,
+  openWorldHint: false,
+};
+
+function jsonResult(text, structured) {
+  return {
+    content: [
+      {
+        type: "text",
+        text: text + "\n\n" + JSON.stringify(structured, null, 2),
+      },
+    ],
+    structuredContent: structured,
+  };
+}
+
+function errorResult(message) {
+  return { content: [{ type: "text", text: message }], isError: true };
+}
+
+const limitField = (max, fallback) =>
+  z
+    .number()
+    .int()
+    .min(1)
+    .max(max)
+    .optional()
+    .describe(
+      "How many results to return (1-" + max + ", default " + fallback + ").",
+    );
+
+/**
+ * @param {Object} [options]
+ * @param {string} [options.publicOrigin] where this server's pages are served
+ * @param {string} [options.makeOrigin] the Make to send people to
+ */
+export function createServer(options) {
+  const publicOrigin =
+    (options && options.publicOrigin) || DEFAULT_PUBLIC_ORIGIN;
+  const makeOrigin = (options && options.makeOrigin) || DEFAULT_MAKE_ORIGIN;
+  const server = new McpServer(
+    {
+      name: SERVER_NAME,
+      title: "HAX",
+      version: SERVER_VERSION,
+      websiteUrl: publicOrigin + "/",
+    },
+    { instructions: INSTRUCTIONS },
+  );
+
+  const elementShape = {
+    tag: z.string(),
+    title: z.string(),
+    description: z.string(),
+    package: z.string(),
+    import: z.string(),
+    haxCapable: z.boolean(),
+    tags: z.array(z.string()),
+    demo: z.string(),
+  };
+  server.registerTool(
+    "search_elements",
+    {
+      title: "Search HAX elements",
+      description:
+        "Search HAX's web components (the blocks HAX pages are made of, such as video-player, a11y-collapse or ddd-card) by what they do. haxCapable elements can be placed and edited in the HAX editor, so use those in page HTML for make_site. Each result links to its demo in the gallery.",
+      inputSchema: {
+        query: z
+          .string()
+          .min(1)
+          .max(200)
+          .describe(
+            "What the element should do or be, in a few words, or its tag.",
+          ),
+        haxCapableOnly: z
+          .boolean()
+          .optional()
+          .describe(
+            "Only elements the HAX editor can place and edit (default true).",
+          ),
+        limit: limitField(25, 10),
+      },
+      outputSchema: {
+        results: z.array(z.object(elementShape)),
+        preferred: z.array(z.object({ tag: z.string(), useFor: z.string() })),
+      },
+      annotations: READ_ONLY,
+    },
+    async ({ query, haxCapableOnly, limit }) => {
+      const pool =
+        haxCapableOnly === false
+          ? elements
+          : elements.filter((e) => e.haxCapable);
+      const results = rank(
+        pool,
+        query,
+        { tag: 3, title: 3, tags: 2, description: 1 },
+        limit || 10,
+      ).map((e) => ({
+        tag: e.tag,
+        title: e.title,
+        description: e.description,
+        package: e.package,
+        import: e.import,
+        haxCapable: e.haxCapable,
+        tags: e.tags,
+        demo: GALLERY + "?element=" + encodeURIComponent(e.tag),
+      }));
+      return jsonResult(
+        results.length
+          ? 'HAX elements matching "' + query + '":'
+          : 'No HAX elements matched "' +
+              query +
+              '". Try other words, or haxCapableOnly: false.',
+        { results, preferred: preferredElements },
+      );
+    },
+  );
+
+  const skeletonShape = {
+    machineName: z.string(),
+    title: z.string(),
+    description: z.string(),
+    category: z.array(z.string()),
+    theme: z.string().nullable(),
+    image: z.string().nullable(),
+    pages: z.array(z.string()),
+  };
+  server.registerTool(
+    "list_skeletons",
+    {
+      title: "List HAX starter sites",
+      description:
+        "List HAX's skeletons: ready-made starter sites (blog, online course, portfolio, department, landing page and more) with their theme and top-level pages. Start one with start_from_skeleton.",
+      inputSchema: {
+        category: z
+          .string()
+          .max(60)
+          .optional()
+          .describe(
+            "Only skeletons in this category, such as Website, Course, Portfolio or Blog.",
+          ),
+      },
+      outputSchema: { skeletons: z.array(z.object(skeletonShape)) },
+      annotations: READ_ONLY,
+    },
+    async ({ category }) => {
+      const wanted = category ? category.trim().toLowerCase() : "";
+      const list = skeletons
+        .filter(
+          (s) =>
+            !wanted ||
+            s.category.some((c) => c.toLowerCase() === wanted) ||
+            s.tags.some((t) => t.toLowerCase() === wanted),
+        )
+        .map((s) => ({
+          machineName: s.machineName,
+          title: s.title,
+          description: s.description,
+          category: s.category,
+          theme: s.theme,
+          image: s.image,
+          pages: s.pages,
+        }));
+      return jsonResult(
+        list.length
+          ? "HAX skeletons" + (wanted ? " in " + category : "") + ":"
+          : "No skeletons in " +
+              category +
+              ". Call list_skeletons without a category for all of them.",
+        { skeletons: list },
+      );
+    },
+  );
+
+  server.registerTool(
+    "start_from_skeleton",
+    {
+      title: "Start a site from a skeleton",
+      description:
+        "Get a link that opens Make (HAX in the browser) with this skeleton picked and the site name filled in. The person confirms in Make before anything is created. Give them the link.",
+      inputSchema: {
+        skeleton: z
+          .string()
+          .min(1)
+          .max(100)
+          .describe("The skeleton's machineName from list_skeletons."),
+        siteName: z
+          .string()
+          .max(200)
+          .optional()
+          .describe("A name for the new site."),
+      },
+      outputSchema: { openUrl: z.string(), skeleton: z.string() },
+      annotations: READ_ONLY,
+    },
+    async ({ skeleton, siteName }) => {
+      if (!skeletonByName.has(skeleton)) {
+        return errorResult(
+          "There is no skeleton called " +
+            skeleton +
+            ". Call list_skeletons for the ones HAX ships.",
+        );
+      }
+      const url = new URL("/", makeOrigin);
+      url.searchParams.set("skeleton", skeleton);
+      if (siteName && siteName.trim()) {
+        url.searchParams.set("name", siteName.trim().slice(0, 200));
+      }
+      return jsonResult(
+        "Open this link to start the site in Make. It asks before creating anything:",
+        { openUrl: url.href, skeleton },
+      );
+    },
+  );
+
+  server.registerTool(
+    "list_themes",
+    {
+      title: "List HAX themes",
+      description:
+        "List the themes HAX ships (the look and layout of a site), optionally only those matching some words. Pass a theme's element to make_site.",
+      inputSchema: {
+        query: z
+          .string()
+          .max(200)
+          .optional()
+          .describe(
+            "Words for the look or use, such as course, portfolio, blog, sidebar or minimal.",
+          ),
+        limit: limitField(60, 60),
+      },
+      outputSchema: {
+        themes: z.array(
+          z.object({
+            element: z.string(),
+            name: z.string(),
+            description: z.string(),
+            category: z.array(z.string()),
+            layout: z.string(),
+            thumbnail: z.string().nullable(),
+          }),
+        ),
+        defaultTheme: z.string(),
+      },
+      annotations: READ_ONLY,
+    },
+    async ({ query, limit }) => {
+      const list = rank(
+        themes,
+        query || "",
+        { element: 3, name: 3, category: 2, layout: 2, description: 1 },
+        limit || 60,
+      ).map((t) => ({
+        element: t.element,
+        name: t.name,
+        description: t.description,
+        category: t.category,
+        layout: t.layout,
+        thumbnail: t.thumbnail,
+      }));
+      return jsonResult("HAX themes:", {
+        themes: list,
+        defaultTheme: DEFAULT_THEME,
+      });
+    },
+  );
+
+  server.registerTool(
+    "make_site",
+    {
+      title: "Make a HAX site",
+      description:
+        "Build a HAX site from pages you write and get a link that opens it in Make (HAX in the browser), where the person can keep editing and publish it. Write each page's body as semantic HTML (headings, paragraphs, lists, links, images by https address); HAX elements from search_elements work too. The site travels inside the link and is assembled in the person's browser; Make shows them what is arriving and asks before taking it. Give them the link.",
+      inputSchema: {
+        title: z
+          .string()
+          .min(1)
+          .max(LIMITS.maxTitle)
+          .describe("The site's title."),
+        description: z
+          .string()
+          .max(LIMITS.maxDescription)
+          .optional()
+          .describe("One or two sentences about the site."),
+        theme: z
+          .string()
+          .max(100)
+          .optional()
+          .describe(
+            "A theme element from list_themes (default " + DEFAULT_THEME + ").",
+          ),
+        pages: z
+          .array(
+            z.object({
+              title: z
+                .string()
+                .min(1)
+                .max(LIMITS.maxTitle)
+                .describe("The page's title, shown in the menu."),
+              html: z
+                .string()
+                .max(LIMITS.maxPageHtml)
+                .describe(
+                  "The page body as HTML, without <html>, <head> or <body>, and without repeating the title as a heading.",
+                ),
+              parent: z
+                .number()
+                .int()
+                .min(0)
+                .optional()
+                .describe(
+                  "To put this page under another one: that page's position in this list, counting from 0. It must come earlier in the list.",
+                ),
+            }),
+          )
+          .min(1)
+          .max(LIMITS.maxPages)
+          .describe(
+            "The pages in menu order. The first page is the home page.",
+          ),
+      },
+      outputSchema: {
+        openUrl: z.string(),
+        siteName: z.string(),
+        theme: z.string(),
+        pages: z.array(z.string()),
+      },
+      annotations: { ...READ_ONLY, idempotentHint: false },
+    },
+    async (input) => {
+      try {
+        const built = buildSite(input, themeByElement);
+        const theme = built.siteJson.metadata.theme.element;
+        const openUrl = makeLink(publicOrigin, built, theme);
+        return jsonResult(
+          "The site is ready. Give the person this link: it opens a page that hands the site to Make, which asks them before taking it.",
+          {
+            openUrl,
+            siteName: machineName(input.title),
+            theme,
+            pages: built.siteJson.items.map((i) => i.title),
+          },
+        );
+      } catch (error) {
+        if (error instanceof SiteInputError) {
+          return errorResult(error.message);
+        }
+        throw error;
+      }
+    },
+  );
+
+  server.registerTool(
+    "remix_site",
+    {
+      title: "Remix a published HAX site",
+      description:
+        "Get a link that opens Make with a published HAX site's address filled into its import, so the person can make their own copy to change. Make fetches nothing until they continue.",
+      inputSchema: {
+        url: z
+          .string()
+          .url()
+          .max(2048)
+          .describe("The published HAX site's address (http or https)."),
+      },
+      outputSchema: { openUrl: z.string() },
+      annotations: READ_ONLY,
+    },
+    async ({ url }) => {
+      let address;
+      try {
+        address = new URL(url);
+      } catch {
+        return errorResult("That is not a web address.");
+      }
+      if (
+        (address.protocol !== "https:" && address.protocol !== "http:") ||
+        address.username ||
+        address.password
+      ) {
+        return errorResult(
+          "The address must be http or https, without a login.",
+        );
+      }
+      address.search = "";
+      address.hash = "";
+      const open = new URL("/", makeOrigin);
+      open.searchParams.set("remix", address.href);
+      return jsonResult("Open this link to remix the site in Make:", {
+        openUrl: open.href,
+      });
+    },
+  );
+
+  const docShape = {
+    site: z.string(),
+    title: z.string(),
+    url: z.string(),
+    summary: z.string(),
+  };
+  server.registerTool(
+    "search_docs",
+    {
+      title: "Search HAX docs",
+      description:
+        "Search Learn HAX (learn.hax.cloud tutorials and reference) and PRAW (hax.cloud: why HAX exists, its pillars, worldview, rules and ecosystem) for pages about a topic. Results link to the page.",
+      inputSchema: {
+        query: z.string().min(1).max(200).describe("What to look for."),
+        site: z
+          .enum(["all", "learn", "praw"])
+          .optional()
+          .describe(
+            "learn for how-to and reference, praw for the why and the rules, all for both (default).",
+          ),
+        limit: limitField(20, 8),
+      },
+      outputSchema: { results: z.array(z.object(docShape)) },
+      annotations: READ_ONLY,
+    },
+    async ({ query, site, limit }) => {
+      const pool =
+        site && site !== "all" ? docs.filter((d) => d.site === site) : docs;
+      const results = rank(
+        pool,
+        query,
+        { title: 3, tags: 2, summary: 1 },
+        limit || 8,
+      ).map((d) => ({
+        site: d.site,
+        title: d.title,
+        url: d.url,
+        summary: d.summary,
+      }));
+      return jsonResult(
+        results.length
+          ? 'HAX pages about "' + query + '":'
+          : 'Nothing matched "' + query + '". Try other words.',
+        { results },
+      );
+    },
+  );
+
+  server.registerTool(
+    "get_install_steps",
+    {
+      title: "How to install HAX",
+      description:
+        "How to run HAX: in the browser with nothing to install (Make), on your own computer with the HAX command line tool, or on a server (haxcms-nodejs or haxcms-php).",
+      inputSchema: {},
+      outputSchema: {
+        options: z.array(
+          z.object({
+            name: z.string(),
+            forWhom: z.string(),
+            steps: z.array(z.string()),
+            more: z.string(),
+          }),
+        ),
+      },
+      annotations: READ_ONLY,
+    },
+    async () =>
+      jsonResult("Ways to run HAX:", {
+        options: [
+          {
+            name: "Make (HAX in the browser)",
+            forWhom: "Anyone. Nothing to install and no account.",
+            steps: [
+              "Open " + makeOrigin + "/",
+              "Pick a starter and name the site. It saves to a folder on your computer or to browser storage.",
+              "Publish from Make when you are ready.",
+            ],
+            more: makeOrigin + "/",
+          },
+          {
+            name: "HAX command line tool",
+            forWhom: "People comfortable with a terminal. Needs Node.js.",
+            steps: [
+              "npm install @haxtheweb/create --global",
+              "hax site mysite --y",
+              "cd mysite && hax serve",
+            ],
+            more: "https://github.com/haxtheweb/create",
+          },
+          {
+            name: "HAXcms on a server",
+            forWhom: "People hosting sites for others.",
+            steps: [
+              "Node.js: follow https://github.com/haxtheweb/haxcms-nodejs",
+              "PHP: follow https://github.com/haxtheweb/haxcms-php",
+            ],
+            more: "https://haxtheweb.org/",
+          },
+        ],
+      }),
+  );
+
+  return server;
+}

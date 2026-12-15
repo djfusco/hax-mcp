@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Privacy: HAX connector</title>
+    <meta
+      name="description"
+      content="What the HAX connector receives, keeps and shares."
+    />
+    <link rel="icon" href="/icon.png" />
+    <link rel="stylesheet" href="/page.css" />
+    <script type="module" src="/hax.js"></script>
+  </head>
+  <body>
+    <hax-network-bar compact></hax-network-bar>
+    <main id="main">
+      <h1>Privacy</h1>
+      <p>
+        The HAX connector (mcp.hax.cloud) is run by the HAXTheWeb project. This
+        page says what it receives, what it keeps and what it shares.
+      </p>
+
+      <h2>What the connector receives</h2>
+      <p>
+        When your AI assistant uses the connector, it sends the connector the
+        name of a tool and what to pass it: search words, a skeleton name, a
+        site address to remix, or the title and pages of a site to make. The
+        connector uses that only to answer that one request.
+      </p>
+
+      <h2>What it keeps</h2>
+      <p>
+        Nothing. The connector has no accounts and no database, and its code
+        writes nothing about requests anywhere. It sets no cookies and adds no
+        analytics or tracking.
+      </p>
+      <p>
+        The connector runs on Vercel, which keeps its own short-lived
+        operational logs of requests to the sites it hosts (such as the time,
+        address and status of a request).
+      </p>
+
+      <h2>Sites you make</h2>
+      <p>
+        A site from <strong>make_site</strong> travels inside the link it
+        returns, after the <code>#</code>. Browsers do not send that part of a
+        link to the server, so when you open the link, the connector never
+        receives the site. The page that opens puts the site together in your
+        browser and keeps it in that tab's session storage until you close the
+        tab. It loads two scripts from Make (browser.hax.cloud) to check the
+        site and to open it there. Like every HAX page, it also loads HAX's
+        design system and elements from the HAX CDN (cdn.hax.cloud).
+      </p>
+      <p>
+        When you press "Open in Make", the site goes from that tab straight to
+        Make's tab in your browser, and only after Make asks you. What Make does
+        with your sites is described by
+        <a href="https://browser.hax.cloud/">Make</a>: it saves them to your
+        computer or your browser.
+      </p>
+
+      <h2>What it shares</h2>
+      <p>
+        Nothing is sold or shared. The connector itself contacts no other
+        service while answering a request.
+      </p>
+
+      <h2>Questions</h2>
+      <p>
+        Ask in the HAX issue queue:
+        <a href="https://github.com/haxtheweb/issues/issues"
+          >github.com/haxtheweb/issues</a
+        >. The connector's source code is public at
+        <a href="https://github.com/haxtheweb/mcp">github.com/haxtheweb/mcp</a>.
+      </p>
+      <p class="small">Last updated December 2026.</p>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,798 @@
+{
+  "kitSupplier": 1,
+  "identity": {
+    "name": "HAX connector",
+    "machineName": "mcp.hax.cloud",
+    "description": "HAX's MCP connector: an AI assistant writes the pages you asked for, and you open the site in HAX to keep editing.",
+    "icon": "https://mcp.hax.cloud/icon.png",
+    "owner": "HAXTheWeb",
+    "author": null,
+    "url": "https://mcp.hax.cloud/",
+    "source": "https://github.com/haxtheweb/mcp",
+    "terms": null,
+    "privacy": "https://mcp.hax.cloud/privacy.html",
+    "plans": null
+  },
+  "capabilities": {
+    "buildsInBrowser": {
+      "available": false
+    },
+    "customCode": {
+      "available": false
+    },
+    "plugins": {
+      "available": false
+    },
+    "choices": {
+      "available": false
+    }
+  },
+  "cost": "free",
+  "kits": [
+    {
+      "id": "al-folio-theme",
+      "name": "al-folio",
+      "description": "An academic home page for a researcher or lab: bio, publications and projects in one wide, quiet column.",
+      "icon": "https://mcp.hax.cloud/icon.png",
+      "screenshot": null,
+      "kind": "hosted",
+      "url": "https://mcp.hax.cloud/",
+      "includes": {
+        "theme": "al-folio-theme",
+        "customCode": false,
+        "plugins": [],
+        "choices": false
+      }
+    },
+    {
+      "id": "astro-cactus-theme",
+      "name": "Astro Cactus",
+      "description": "A personal blog for a developer or writer who wants a monospace look and posts listed by date.",
+      "icon": "https://mcp.hax.cloud/icon.png",
+      "screenshot": null,
+      "kind": "hosted",
+      "url": "https://mcp.hax.cloud/",
+      "includes": {
+        "theme": "astro-cactus-theme",
+        "customCode": false,
+        "plugins": [],
+        "choices": false
+      }
+    },
+    {
+      "id": "astrofy-theme",
+      "name": "Astrofy",
+      "description": "A personal portfolio or résumé site with a centered sidebar and projects or posts shown as cards.",
+      "icon": "https://mcp.hax.cloud/icon.png",
+      "screenshot": null,
+      "kind": "hosted",
+      "url": "https://mcp.hax.cloud/",
+      "includes": {
+        "theme": "astrofy-theme",
+        "customCode": false,
+        "plugins": [],
+        "choices": false
+      }
+    },
+    {
+      "id": "astropaper-theme",
+      "name": "AstroPaper",
+      "description": "A minimal, readable blog for a writer or developer, with a warm page and posts listed under accent-colored titles.",
+      "icon": "https://mcp.hax.cloud/icon.png",
+      "screenshot": null,
+      "kind": "hosted",
+      "url": "https://mcp.hax.cloud/",
+      "includes": {
+        "theme": "astropaper-theme",
+        "customCode": false,
+        "plugins": [],
+        "choices": false
+      }
+    },
+    {
+      "id": "astrowind-theme",
+      "name": "AstroWind",
+      "description": "A landing page or small organization site that leads with big headings, card grids of sections and a tinted footer.",
+      "icon": "https://mcp.hax.cloud/icon.png",
+      "screenshot": null,
+      "kind": "hosted",
+      "url": "https://mcp.hax.cloud/",
+      "includes": {
+        "theme": "astrowind-theme",
+        "customCode": false,
+        "plugins": [],
+        "choices": false
+      }
+    },
+    {
+      "id": "book-theme",
+      "name": "Book",
+      "description": "Documentation or a course text read like a book: menu on the left, the page in the middle, its headings on the right.",
+      "icon": "https://mcp.hax.cloud/icon.png",
+      "screenshot": null,
+      "kind": "hosted",
+      "url": "https://mcp.hax.cloud/",
+      "includes": {
+        "theme": "book-theme",
+        "customCode": false,
+        "plugins": [],
+        "choices": false
+      }
+    },
+    {
+      "id": "bootstrap-theme",
+      "name": "Bootstrap",
+      "description": "An organization or project site that should look and behave like a Bootstrap 5 website, with a top navigation bar.",
+      "icon": "https://mcp.hax.cloud/icon.png",
+      "screenshot": null,
+      "kind": "hosted",
+      "url": "https://mcp.hax.cloud/",
+      "includes": {
+        "theme": "bootstrap-theme",
+        "customCode": false,
+        "plugins": [],
+        "choices": false
+      }
+    },
+    {
+      "id": "carbon-theme",
+      "name": "Carbon",
+      "description": "Documentation, course or enterprise sites that should match IBM Carbon, with a dark header and side navigation.",
+      "icon": "https://mcp.hax.cloud/icon.png",
+      "screenshot": null,
+      "kind": "hosted",
+      "url": "https://mcp.hax.cloud/",
+      "includes": {
+        "theme": "carbon-theme",
+        "customCode": false,
+        "plugins": [],
+        "choices": false
+      }
+    },
+    {
+      "id": "chirpy-theme",
+      "name": "Chirpy",
+      "description": "A technical blog or notebook with a tinted sidebar, posts as cards and the page's headings alongside.",
+      "icon": "https://mcp.hax.cloud/icon.png",
+      "screenshot": null,
+      "kind": "hosted",
+      "url": "https://mcp.hax.cloud/",
+      "includes": {
+        "theme": "chirpy-theme",
+        "customCode": false,
+        "plugins": [],
+        "choices": false
+      }
+    },
+    {
+      "id": "clean-one",
+      "name": "Clean One",
+      "description": "Online courses and documentation that need a clear left menu, previous and next arrows and plenty of room to read.",
+      "icon": "https://mcp.hax.cloud/icon.png",
+      "screenshot": null,
+      "kind": "hosted",
+      "url": "https://mcp.hax.cloud/",
+      "includes": {
+        "theme": "clean-one",
+        "customCode": false,
+        "plugins": [],
+        "choices": false
+      }
+    },
+    {
+      "id": "clean-portfolio-theme",
+      "name": "Clean Portfolio",
+      "description": "A clean, modern portfolio that shows off your work under a top navigation bar and large page titles.",
+      "icon": "https://mcp.hax.cloud/icon.png",
+      "screenshot": null,
+      "kind": "hosted",
+      "url": "https://mcp.hax.cloud/",
+      "includes": {
+        "theme": "clean-portfolio-theme",
+        "customCode": false,
+        "plugins": [],
+        "choices": false
+      }
+    },
+    {
+      "id": "clean-two",
+      "name": "Clean Two",
+      "description": "Online courses with a compact menu rail and a tool column for search, print and progress beside each lesson.",
+      "icon": "https://mcp.hax.cloud/icon.png",
+      "screenshot": null,
+      "kind": "hosted",
+      "url": "https://mcp.hax.cloud/",
+      "includes": {
+        "theme": "clean-two",
+        "customCode": false,
+        "plugins": [],
+        "choices": false
+      }
+    },
+    {
+      "id": "coder-theme",
+      "name": "Coder",
+      "description": "A minimal personal site for a developer: a short intro, light headings and posts listed one to a line by date.",
+      "icon": "https://mcp.hax.cloud/icon.png",
+      "screenshot": null,
+      "kind": "hosted",
+      "url": "https://mcp.hax.cloud/",
+      "includes": {
+        "theme": "coder-theme",
+        "customCode": false,
+        "plugins": [],
+        "choices": false
+      }
+    },
+    {
+      "id": "ecosystem-theme",
+      "name": "Ecosystem",
+      "description": "A sidebar theme with regions, made for hax.cloud: place an interactive ecosystem web in a region and every page becomes a tile or tour in it.",
+      "icon": "https://mcp.hax.cloud/icon.png",
+      "screenshot": null,
+      "kind": "hosted",
+      "url": "https://mcp.hax.cloud/",
+      "includes": {
+        "theme": "ecosystem-theme",
+        "customCode": false,
+        "plugins": [],
+        "choices": false
+      }
+    },
+    {
+      "id": "fluent-theme",
+      "name": "Fluent 2",
+      "description": "Documentation, course or organization sites that should match Microsoft Fluent 2, with a navigation drawer and card pages.",
+      "icon": "https://mcp.hax.cloud/icon.png",
+      "screenshot": null,
+      "kind": "hosted",
+      "url": "https://mcp.hax.cloud/",
+      "includes": {
+        "theme": "fluent-theme",
+        "customCode": false,
+        "plugins": [],
+        "choices": false
+      }
+    },
+    {
+      "id": "glossy-portfolio-theme",
+      "name": "Glossy Portfolio",
+      "description": "A dark, glossy portfolio for showing off creative or design work, with its own Glossy design system.",
+      "icon": "https://mcp.hax.cloud/icon.png",
+      "screenshot": null,
+      "kind": "hosted",
+      "url": "https://mcp.hax.cloud/",
+      "includes": {
+        "theme": "glossy-portfolio-theme",
+        "customCode": false,
+        "plugins": [],
+        "choices": false
+      }
+    },
+    {
+      "id": "guidebook-theme",
+      "name": "Guidebook",
+      "description": "Product or project documentation with a slim top bar, a violet accent and an on this page column.",
+      "icon": "https://mcp.hax.cloud/icon.png",
+      "screenshot": null,
+      "kind": "hosted",
+      "url": "https://mcp.hax.cloud/",
+      "includes": {
+        "theme": "guidebook-theme",
+        "customCode": false,
+        "plugins": [],
+        "choices": false
+      }
+    },
+    {
+      "id": "handbook-theme",
+      "name": "Handbook",
+      "description": "Organization handbooks or technical documentation with a solid top bar holding search and dark mode.",
+      "icon": "https://mcp.hax.cloud/icon.png",
+      "screenshot": null,
+      "kind": "hosted",
+      "url": "https://mcp.hax.cloud/",
+      "includes": {
+        "theme": "handbook-theme",
+        "customCode": false,
+        "plugins": [],
+        "choices": false
+      }
+    },
+    {
+      "id": "hax-marketing-theme",
+      "name": "HAX marketing",
+      "description": "A marketing or product site with a hero band in the lead color, section blocks and a footer listing every page.",
+      "icon": "https://mcp.hax.cloud/icon.png",
+      "screenshot": null,
+      "kind": "hosted",
+      "url": "https://mcp.hax.cloud/",
+      "includes": {
+        "theme": "hax-marketing-theme",
+        "customCode": false,
+        "plugins": [],
+        "choices": false
+      }
+    },
+    {
+      "id": "haxma-theme",
+      "name": "Design docs",
+      "description": "Design system or style guide documentation in the style of Figma's docs, with a top menu and a contents panel.",
+      "icon": "https://mcp.hax.cloud/icon.png",
+      "screenshot": null,
+      "kind": "hosted",
+      "url": "https://mcp.hax.cloud/",
+      "includes": {
+        "theme": "haxma-theme",
+        "customCode": false,
+        "plugins": [],
+        "choices": false
+      }
+    },
+    {
+      "id": "hyde-theme",
+      "name": "Hyde",
+      "description": "A personal blog or journal with a dark sidebar for the site name, description and menu beside a narrow page.",
+      "icon": "https://mcp.hax.cloud/icon.png",
+      "screenshot": null,
+      "kind": "hosted",
+      "url": "https://mcp.hax.cloud/",
+      "includes": {
+        "theme": "hyde-theme",
+        "customCode": false,
+        "plugins": [],
+        "choices": false
+      }
+    },
+    {
+      "id": "journey-theme",
+      "name": "Journey",
+      "description": "Telling a story as a series of stops: a portfolio, résumé or personal journey with a big banner and a timeline home page.",
+      "icon": "https://mcp.hax.cloud/icon.png",
+      "screenshot": null,
+      "kind": "hosted",
+      "url": "https://mcp.hax.cloud/",
+      "includes": {
+        "theme": "journey-theme",
+        "customCode": false,
+        "plugins": [],
+        "choices": false
+      }
+    },
+    {
+      "id": "just-the-docs-theme",
+      "name": "Just the Docs",
+      "description": "Software or project documentation with a tinted menu column, a wide page and the page outline in a button.",
+      "icon": "https://mcp.hax.cloud/icon.png",
+      "screenshot": null,
+      "kind": "hosted",
+      "url": "https://mcp.hax.cloud/",
+      "includes": {
+        "theme": "just-the-docs-theme",
+        "customCode": false,
+        "plugins": [],
+        "choices": false
+      }
+    },
+    {
+      "id": "learn-two-theme",
+      "name": "Learn2",
+      "description": "Courses and documentation with a dark menu column, search and print tools, and previous and next arrows.",
+      "icon": "https://mcp.hax.cloud/icon.png",
+      "screenshot": null,
+      "kind": "hosted",
+      "url": "https://mcp.hax.cloud/",
+      "includes": {
+        "theme": "learn-two-theme",
+        "customCode": false,
+        "plugins": [],
+        "choices": false
+      }
+    },
+    {
+      "id": "link-card-theme",
+      "name": "Link Card",
+      "description": "A single-page link hub, like a link in bio page: profile photo, a short description and big buttons to your pages.",
+      "icon": "https://mcp.hax.cloud/icon.png",
+      "screenshot": null,
+      "kind": "hosted",
+      "url": "https://mcp.hax.cloud/",
+      "includes": {
+        "theme": "link-card-theme",
+        "customCode": false,
+        "plugins": [],
+        "choices": false
+      }
+    },
+    {
+      "id": "manual-theme",
+      "name": "Manual",
+      "description": "Software manuals and project docs with a light top bar, a bordered menu and card-style previous and next links.",
+      "icon": "https://mcp.hax.cloud/icon.png",
+      "screenshot": null,
+      "kind": "hosted",
+      "url": "https://mcp.hax.cloud/",
+      "includes": {
+        "theme": "manual-theme",
+        "customCode": false,
+        "plugins": [],
+        "choices": false
+      }
+    },
+    {
+      "id": "material-theme",
+      "name": "Material 3",
+      "description": "Documentation, course or organization sites that should match Google Material 3, with a navigation rail and drawer.",
+      "icon": "https://mcp.hax.cloud/icon.png",
+      "screenshot": null,
+      "kind": "hosted",
+      "url": "https://mcp.hax.cloud/",
+      "includes": {
+        "theme": "material-theme",
+        "customCode": false,
+        "plugins": [],
+        "choices": false
+      }
+    },
+    {
+      "id": "minima-theme",
+      "name": "Minima",
+      "description": "A simple, classic blog with posts listed by date, in the spirit of the default Jekyll theme.",
+      "icon": "https://mcp.hax.cloud/icon.png",
+      "screenshot": null,
+      "kind": "hosted",
+      "url": "https://mcp.hax.cloud/",
+      "includes": {
+        "theme": "minima-theme",
+        "customCode": false,
+        "plugins": [],
+        "choices": false
+      }
+    },
+    {
+      "id": "minimal-mistakes-theme",
+      "name": "Minimal Mistakes",
+      "description": "A flexible personal or project site with a top bar, an author sidebar and the page's headings, for blogs and light docs.",
+      "icon": "https://mcp.hax.cloud/icon.png",
+      "screenshot": null,
+      "kind": "hosted",
+      "url": "https://mcp.hax.cloud/",
+      "includes": {
+        "theme": "minimal-mistakes-theme",
+        "customCode": false,
+        "plugins": [],
+        "choices": false
+      }
+    },
+    {
+      "id": "night-draft-theme",
+      "name": "Night Draft",
+      "description": "A moody blog or writing portfolio where each post is a letter typed onto paper under a desk lamp at night.",
+      "icon": "https://mcp.hax.cloud/icon.png",
+      "screenshot": null,
+      "kind": "hosted",
+      "url": "https://mcp.hax.cloud/",
+      "includes": {
+        "theme": "night-draft-theme",
+        "customCode": false,
+        "plugins": [],
+        "choices": false
+      }
+    },
+    {
+      "id": "papermod-theme",
+      "name": "PaperMod",
+      "description": "A fast, clean blog for writers, with a narrow column and the posts of a section as rounded cards.",
+      "icon": "https://mcp.hax.cloud/icon.png",
+      "screenshot": null,
+      "kind": "hosted",
+      "url": "https://mcp.hax.cloud/",
+      "includes": {
+        "theme": "papermod-theme",
+        "customCode": false,
+        "plugins": [],
+        "choices": false
+      }
+    },
+    {
+      "id": "patternfly-theme",
+      "name": "PatternFly",
+      "description": "Documentation, course or organization sites that should match Red Hat PatternFly, with a masthead and side navigation.",
+      "icon": "https://mcp.hax.cloud/icon.png",
+      "screenshot": null,
+      "kind": "hosted",
+      "url": "https://mcp.hax.cloud/",
+      "includes": {
+        "theme": "patternfly-theme",
+        "customCode": false,
+        "plugins": [],
+        "choices": false
+      }
+    },
+    {
+      "id": "pocket-theme",
+      "name": "Pocket",
+      "description": "A phone-first app for tours and audio walks: bottom navigation, swipeable sections, numbered stops and one site playlist.",
+      "icon": "https://mcp.hax.cloud/icon.png",
+      "screenshot": null,
+      "kind": "hosted",
+      "url": "https://mcp.hax.cloud/",
+      "includes": {
+        "theme": "pocket-theme",
+        "customCode": false,
+        "plugins": [],
+        "choices": false
+      }
+    },
+    {
+      "id": "polaris-flex-sidebar",
+      "name": "Polaris Sidebar",
+      "description": "Penn State department and unit sites in the Polaris style that need a left section menu.",
+      "icon": "https://mcp.hax.cloud/icon.png",
+      "screenshot": null,
+      "kind": "hosted",
+      "url": "https://mcp.hax.cloud/",
+      "includes": {
+        "theme": "polaris-flex-sidebar",
+        "customCode": false,
+        "plugins": [],
+        "choices": false
+      }
+    },
+    {
+      "id": "polaris-flex-theme",
+      "name": "Polaris Flex",
+      "description": "Penn State department and unit sites in the Polaris style, with a blue top navigation bar that stays as you scroll.",
+      "icon": "https://mcp.hax.cloud/icon.png",
+      "screenshot": null,
+      "kind": "hosted",
+      "url": "https://mcp.hax.cloud/",
+      "includes": {
+        "theme": "polaris-flex-theme",
+        "customCode": false,
+        "plugins": [],
+        "choices": false
+      }
+    },
+    {
+      "id": "polaris-invent-theme",
+      "name": "Polaris Invent",
+      "description": "Invent Penn State and similar program sites, with a dark menu column and a gray reading surface.",
+      "icon": "https://mcp.hax.cloud/icon.png",
+      "screenshot": null,
+      "kind": "hosted",
+      "url": "https://mcp.hax.cloud/",
+      "includes": {
+        "theme": "polaris-invent-theme",
+        "customCode": false,
+        "plugins": [],
+        "choices": false
+      }
+    },
+    {
+      "id": "polaris-theme",
+      "name": "Polaris",
+      "description": "A university department or organization site in the classic Polaris style: banner header, top menu and a contents panel.",
+      "icon": "https://mcp.hax.cloud/icon.png",
+      "screenshot": null,
+      "kind": "hosted",
+      "url": "https://mcp.hax.cloud/",
+      "includes": {
+        "theme": "polaris-theme",
+        "customCode": false,
+        "plugins": [],
+        "choices": false
+      }
+    },
+    {
+      "id": "primer-theme",
+      "name": "Primer",
+      "description": "Documentation, course or organization sites that should match GitHub Primer, with a NavList sidebar.",
+      "icon": "https://mcp.hax.cloud/icon.png",
+      "screenshot": null,
+      "kind": "hosted",
+      "url": "https://mcp.hax.cloud/",
+      "includes": {
+        "theme": "primer-theme",
+        "customCode": false,
+        "plugins": [],
+        "choices": false
+      }
+    },
+    {
+      "id": "resume-theme",
+      "name": "resume-theme",
+      "description": "A one-page résumé or CV with your name and photo in a dark sidebar and your experience beside it.",
+      "icon": "https://mcp.hax.cloud/icon.png",
+      "screenshot": null,
+      "kind": "hosted",
+      "url": "https://mcp.hax.cloud/",
+      "includes": {
+        "theme": "resume-theme",
+        "customCode": false,
+        "plugins": [],
+        "choices": false
+      }
+    },
+    {
+      "id": "shadcn-theme",
+      "name": "shadcn/ui",
+      "description": "Documentation, course or app-like sites that should match shadcn/ui, with a sidebar, an inset panel and a breadcrumb header.",
+      "icon": "https://mcp.hax.cloud/icon.png",
+      "screenshot": null,
+      "kind": "hosted",
+      "url": "https://mcp.hax.cloud/",
+      "includes": {
+        "theme": "shadcn-theme",
+        "customCode": false,
+        "plugins": [],
+        "choices": false
+      }
+    },
+    {
+      "id": "spacebook-theme",
+      "name": "Space Book",
+      "description": "Project documentation with a left menu and an updated date on each page, in the spirit of 11ty SpaceBook.",
+      "icon": "https://mcp.hax.cloud/icon.png",
+      "screenshot": null,
+      "kind": "hosted",
+      "url": "https://mcp.hax.cloud/",
+      "includes": {
+        "theme": "spacebook-theme",
+        "customCode": false,
+        "plugins": [],
+        "choices": false
+      }
+    },
+    {
+      "id": "spectrum-theme",
+      "name": "Spectrum",
+      "description": "Documentation, course or organization sites that should match Adobe Spectrum 2, with floating rounded panels.",
+      "icon": "https://mcp.hax.cloud/icon.png",
+      "screenshot": null,
+      "kind": "hosted",
+      "url": "https://mcp.hax.cloud/",
+      "includes": {
+        "theme": "spectrum-theme",
+        "customCode": false,
+        "plugins": [],
+        "choices": false
+      }
+    },
+    {
+      "id": "tailwind-theme",
+      "name": "Tailwind",
+      "description": "Documentation, course or organization sites that should look like Tailwind-style docs, with a top bar and sidebar.",
+      "icon": "https://mcp.hax.cloud/icon.png",
+      "screenshot": null,
+      "kind": "hosted",
+      "url": "https://mcp.hax.cloud/",
+      "includes": {
+        "theme": "tailwind-theme",
+        "customCode": false,
+        "plugins": [],
+        "choices": false
+      }
+    },
+    {
+      "id": "terminal-theme",
+      "name": "Terminal",
+      "description": "A dark, retro terminal blog for developers, set in monospace with an orange accent.",
+      "icon": "https://mcp.hax.cloud/icon.png",
+      "screenshot": null,
+      "kind": "hosted",
+      "url": "https://mcp.hax.cloud/",
+      "includes": {
+        "theme": "terminal-theme",
+        "customCode": false,
+        "plugins": [],
+        "choices": false
+      }
+    },
+    {
+      "id": "training-theme",
+      "name": "Training",
+      "description": "Training and onboarding courses that count the pages a learner has viewed, with numbered topics in a dark sidebar.",
+      "icon": "https://mcp.hax.cloud/icon.png",
+      "screenshot": null,
+      "kind": "hosted",
+      "url": "https://mcp.hax.cloud/",
+      "includes": {
+        "theme": "training-theme",
+        "customCode": false,
+        "plugins": [],
+        "choices": false
+      }
+    },
+    {
+      "id": "twenty-six-theme",
+      "name": "Twenty Six",
+      "description": "A blog or small organization site with a left rail for the name and menu and each post on a card.",
+      "icon": "https://mcp.hax.cloud/icon.png",
+      "screenshot": null,
+      "kind": "hosted",
+      "url": "https://mcp.hax.cloud/",
+      "includes": {
+        "theme": "twenty-six-theme",
+        "customCode": false,
+        "plugins": [],
+        "choices": false
+      }
+    },
+    {
+      "id": "uswds-theme",
+      "name": "USWDS",
+      "description": "Public service or government-style sites that should follow the U.S. Web Design System, without official marks.",
+      "icon": "https://mcp.hax.cloud/icon.png",
+      "screenshot": null,
+      "kind": "hosted",
+      "url": "https://mcp.hax.cloud/",
+      "includes": {
+        "theme": "uswds-theme",
+        "customCode": false,
+        "plugins": [],
+        "choices": false
+      }
+    },
+    {
+      "id": "vhs-blog-theme",
+      "name": "VHS Blog",
+      "description": "A video blog or vlog shown as a shelf of VHS tapes, each post a generated case played in an 80s VCR.",
+      "icon": "https://mcp.hax.cloud/icon.png",
+      "screenshot": null,
+      "kind": "hosted",
+      "url": "https://mcp.hax.cloud/",
+      "includes": {
+        "theme": "vhs-blog-theme",
+        "customCode": false,
+        "plugins": [],
+        "choices": false
+      }
+    },
+    {
+      "id": "webawesome-theme",
+      "name": "Web Awesome",
+      "description": "Documentation, course or organization sites that should match Web Awesome, with a two-row header and an on this page list.",
+      "icon": "https://mcp.hax.cloud/icon.png",
+      "screenshot": null,
+      "kind": "hosted",
+      "url": "https://mcp.hax.cloud/",
+      "includes": {
+        "theme": "webawesome-theme",
+        "customCode": false,
+        "plugins": [],
+        "choices": false
+      }
+    },
+    {
+      "id": "writing-theme",
+      "name": "Writing",
+      "description": "A writer's blog with nothing but the writing: an intro, recent posts by date and an archive you can filter by tag.",
+      "icon": "https://mcp.hax.cloud/icon.png",
+      "screenshot": null,
+      "kind": "hosted",
+      "url": "https://mcp.hax.cloud/",
+      "includes": {
+        "theme": "writing-theme",
+        "customCode": false,
+        "plugins": [],
+        "choices": false
+      }
+    },
+    {
+      "id": "wysiwyg96-theme",
+      "name": "WYSIWYG 96",
+      "description": "A nostalgic personal site or blog drawn as two 1995-era web editor windows, for fun or for teaching web history.",
+      "icon": "https://mcp.hax.cloud/icon.png",
+      "screenshot": null,
+      "kind": "hosted",
+      "url": "https://mcp.hax.cloud/",
+      "includes": {
+        "theme": "wysiwyg96-theme",
+        "customCode": false,
+        "plugins": [],
+        "choices": false
+      }
+    }
+  ]
+}
