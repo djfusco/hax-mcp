@@ -1,0 +1,25 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.haxtheweb/mcp",
+  "title": "HAX",
+  "description": "Search HAX's accessible web components, themes and starters, and start a site in Make.",
+  "version": "0.1.0",
+  "websiteUrl": "https://mcp.hax.cloud/",
+  "repository": {
+    "url": "https://github.com/haxtheweb/mcp",
+    "source": "github"
+  },
+  "icons": [
+    {
+      "src": "https://mcp.hax.cloud/icon.png",
+      "mimeType": "image/png",
+      "sizes": ["192x192"]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.hax.cloud/mcp"
+    }
+  ]
+}
