@@ -86,7 +86,13 @@ Anthropic's [submission guide](https://claude.com/docs/connectors/building/submi
 - [ ] Every tool exercised as a custom connector in Claude (Settings, Connectors, Add custom connector)
 - [ ] A `make_site` link opened and handed to Make on desktop and phone
 - [ ] Submitted from the organization account at claude.ai/directory/manage
-- [ ] Listed in the open MCP Registry too
+- [ ] Listed in the open MCP Registry too (below)
+
+## The open MCP Registry
+
+`server.json` is this server's entry in the [MCP Registry](https://registry.modelcontextprotocol.io), as `io.github.haxtheweb/mcp`: a remote-only entry pointing at `https://mcp.hax.cloud/mcp`, with the same icon the server names in `initialize`. `test/registry.test.mjs` keeps its version, address and icon in step with the server.
+
+To publish, bump the version in `package.json`, `server.json` and `SERVER_VERSION` (`src/server.js`) together, deploy, then run the **mcp-registry** workflow from the Actions tab. It validates `server.json` with the registry's own `mcp-publisher` (pinned and signature-checked) and signs in with GitHub OIDC, so it needs no secret. Give the `mcp-registry` environment a required reviewer so each publish waits for approval.
 
 ## Related
 

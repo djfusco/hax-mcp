@@ -57,6 +57,8 @@ export const SERVER_NAME = "hax";
 export const SERVER_VERSION = "0.1.0";
 export const DEFAULT_PUBLIC_ORIGIN = "https://mcp.hax.cloud";
 export const DEFAULT_MAKE_ORIGIN = "https://browser.hax.cloud";
+// public/icon.png's size; a test checks it against the file
+export const ICON_SIZE = "192x192";
 const GALLERY = "https://webcomponents.hax.cloud/";
 
 const INSTRUCTIONS = [
@@ -118,6 +120,15 @@ export function createServer(options) {
       title: "HAX",
       version: SERVER_VERSION,
       websiteUrl: publicOrigin + "/",
+      // the HAX mark, served from this server's own origin, for clients
+      // that show an icon beside the connector
+      icons: [
+        {
+          src: publicOrigin + "/icon.png",
+          mimeType: "image/png",
+          sizes: [ICON_SIZE],
+        },
+      ],
     },
     { instructions: INSTRUCTIONS },
   );
