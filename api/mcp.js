@@ -3,14 +3,20 @@
  * @license Apache-2.0, see LICENSE for full text.
  */
 /*
- * The MCP endpoint, served at /mcp (vercel.json rewrites it here): MCP's
- * Streamable HTTP transport in stateless mode. Every POST gets a fresh
- * server and transport, and the answer comes back as JSON, so nothing is
- * kept between requests. GET (a server-to-client stream) and DELETE (ending
- * a session) have no meaning without sessions and are refused with 405.
- * OPTIONS answers CORS preflights.
+ * The MCP endpoint, served at /mcp (vercel.json rewrites it here). It speaks
+ * MCP 2026-07-28, whose core is stateless: every request carries its own
+ * protocol version and client capabilities, so every POST gets a fresh server
+ * and the answer comes back as JSON, with nothing kept between requests.
+ * Clients still on the 2025 revisions are routed to a fresh stateless
+ * Streamable HTTP transport per request, answered as plain JSON as before. GET (a server-to-client
+ * stream) and DELETE (ending a session) have no meaning here and are refused
+ * with 405. OPTIONS answers CORS preflights.
  */
-import { WebStandardStreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/webStandardStreamableHttp.js";
+import {
+  createMcpHandler,
+  isLegacyRequest,
+  WebStandardStreamableHTTPServerTransport,
+} from "@modelcontextprotocol/server";
 import { createServer } from "../src/server.js";
 
 // a JSON-RPC request body bigger than this is refused (a make_site call
@@ -30,7 +36,9 @@ const CORS = {
   "access-control-allow-origin": "*",
   "access-control-allow-methods": "POST, OPTIONS",
   "access-control-allow-headers":
-    "content-type, accept, mcp-protocol-version, mcp-session-id, last-event-id",
+    // mcp-method and mcp-name ride on every 2026-07-28 request (SEP-2243);
+    // without them a browser client's preflight fails
+    "content-type, accept, mcp-protocol-version, mcp-method, mcp-name, mcp-session-id, last-event-id",
   "access-control-expose-headers": "mcp-session-id, mcp-protocol-version",
   "access-control-max-age": "86400",
 };
@@ -86,6 +94,18 @@ async function answer(request) {
   } catch {
     return refuse(400, "Parse error: the body is not JSON.");
   }
+  if (
+    await isLegacyRequest(request, parsed, {
+      maxRequestBodySize: MAX_BODY_BYTES,
+    })
+  ) {
+    return legacy(request, parsed);
+  }
+  return handler().fetch(request, { parsedBody: parsed });
+}
+
+// 2025-era clients: one server and transport per request, JSON answers
+async function legacy(request, parsed) {
   const server = createServer(options());
   const transport = new WebStandardStreamableHTTPServerTransport({
     sessionIdGenerator: undefined,
@@ -98,6 +118,19 @@ async function answer(request) {
     await transport.close();
     await server.close();
   }
+}
+
+let cached;
+// one handler per process; it makes a fresh server for each request
+function handler() {
+  if (!cached) {
+    cached = createMcpHandler(() => createServer(options()), {
+      legacy: "reject",
+      responseMode: "json",
+      maxRequestBodySize: MAX_BODY_BYTES,
+    });
+  }
+  return cached;
 }
 
 export const POST = handle;

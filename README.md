@@ -58,6 +58,8 @@ npm run serve        # http://localhost:3000/ with MCP at /mcp
 npm run precheck     # format check, lint, tests
 ```
 
+The endpoint speaks MCP 2026-07-28 (stateless: no `initialize`, each request names its protocol version) and still answers clients on the 2025 revisions.
+
 Point the MCP Inspector (`npx @modelcontextprotocol/inspector`) at `http://localhost:3000/mcp` with the Streamable HTTP transport. With `npm run serve`, `make_site` links point at the local server and hand sites to the real Make.
 
 The tests run HAXcms's own site zip importer on what `make_site` produces, from a haxcms-nodejs checkout with its dependencies installed:
