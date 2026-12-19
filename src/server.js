@@ -17,7 +17,7 @@
  * - make_site's in-chat preview (an MCP App, src/preview.js) draws only
  *   sanitized page HTML, and loads HAX elements only from the HAX CDN.
  */
-import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
+import { McpServer } from "@modelcontextprotocol/server";
 import {
   RESOURCE_MIME_TYPE,
   registerAppResource,
@@ -105,6 +105,19 @@ const limitField = (max, fallback) =>
       "How many results to return (1-" + max + ", default " + fallback + ").",
     );
 
+// MCP 2026-07-28 lets list results say how long a client may keep them. The
+// tools, resources and data only change with a deploy and carry nothing
+// per caller (no sign-in), so an hour, shared, is safe.
+const CACHE_HOUR = { ttlMs: 60 * 60 * 1000, cacheScope: "public" };
+const CACHE_HINTS = {
+  "server/discover": CACHE_HOUR,
+  "tools/list": CACHE_HOUR,
+  "prompts/list": CACHE_HOUR,
+  "resources/list": CACHE_HOUR,
+  "resources/templates/list": CACHE_HOUR,
+  "resources/read": CACHE_HOUR,
+};
+
 /**
  * @param {Object} [options]
  * @param {string} [options.publicOrigin] where this server's pages are served
@@ -130,7 +143,7 @@ export function createServer(options) {
         },
       ],
     },
-    { instructions: INSTRUCTIONS },
+    { instructions: INSTRUCTIONS, cacheHints: CACHE_HINTS },
   );
 
   const elementShape = {
