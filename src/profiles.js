@@ -67,8 +67,9 @@ const SCHEMAS = {
 };
 
 function describeIssue(issue) {
-  const where = issue.path.length ? issue.path.join(".") : "the file";
-  return where + ": " + issue.message;
+  return issue.path.length
+    ? issue.path.join(".") + ": " + issue.message
+    : issue.message;
 }
 
 /**

@@ -25,6 +25,8 @@ import {
 } from "@modelcontextprotocol/ext-apps/server";
 import { z } from "zod";
 import { checkPages } from "./check.js";
+import { checkProfile } from "./check-profile.js";
+import { registerCoursePrompt, registerProfileResources } from "./course.js";
 import {
   detailsByTag,
   docs,
@@ -43,6 +45,7 @@ import {
   previewCsp,
   previewHtml,
 } from "./preview.js";
+import { getProfile, ids } from "./profiles.js";
 import { rank } from "./search.js";
 import {
   DEFAULT_THEME,
@@ -332,13 +335,34 @@ export function createServer(options) {
     {
       title: "Check pages before making a site",
       description:
-        "Check the pages you are about to pass to make_site, the same way, before you call it. It reports errors to fix (images without alt text, questions with no right answer, scripts or event handlers HAX removes) and warnings (tags that aren't HAX elements, attributes an element doesn't have, an h1 inside a page). Changes nothing.",
+        "Check the pages you are about to pass to make_site, the same way, before you call it. It reports errors to fix (images without alt text, questions with no right answer, scripts or event handlers HAX removes) and warnings (tags that aren't HAX elements, attributes an element doesn't have, an h1 inside a page). For a course, also pass the audience, faith and video_policy profile ids (see profiles://index) to check reading level, sentence length, words to avoid, scripture translation and YouTube embeds. Changes nothing.",
       inputSchema: {
         pages: z
           .array(pageShape)
           .min(1)
           .max(LIMITS.maxPages)
           .describe("The pages, as you would pass them to make_site."),
+        audience: z
+          .string()
+          .max(60)
+          .optional()
+          .describe(
+            "Audience profile id, such as age-5 or grade-9 (profiles://audience/…): checks reading level, sentence length and words to avoid.",
+          ),
+        faith: z
+          .string()
+          .max(60)
+          .optional()
+          .describe(
+            "Faith profile id, such as christian-general (profiles://faith/…): checks words to avoid and that scripture references name the profile's Bible translation.",
+          ),
+        video_policy: z
+          .string()
+          .max(60)
+          .optional()
+          .describe(
+            "Video policy id: strict, standard or off (profiles://video_policy/…): checks embedded videos.",
+          ),
       },
       outputSchema: {
         ok: z.boolean(),
@@ -351,17 +375,48 @@ export function createServer(options) {
             severity: z.enum(["error", "warning"]),
             message: z.string(),
             tag: z.string().optional(),
+            rule: z.string().optional(),
           }),
         ),
         elementsUsed: z.array(z.string()),
+        notChecked: z.array(z.string()).optional(),
       },
       annotations: READ_ONLY,
     },
-    async ({ pages }) => {
+    async ({ pages, audience, faith, video_policy }) => {
       const { problems, tagsUsed } = checkPages(pages, {
         elementByTag,
         detailsByTag,
       });
+      let notChecked;
+      const chosen = {};
+      for (const [key, kind, id] of [
+        ["audience", "audience", audience],
+        ["faith", "faith", faith],
+        ["videoPolicy", "video_policy", video_policy],
+      ]) {
+        if (!id) {
+          continue;
+        }
+        const found = getProfile(kind, id);
+        if (!found) {
+          return errorResult(
+            "There is no " +
+              kind.replace("_", " ") +
+              ' profile called "' +
+              id +
+              '". Choose one of: ' +
+              ids(kind).join(", ") +
+              ".",
+          );
+        }
+        chosen[key] = found.data;
+      }
+      if (Object.keys(chosen).length) {
+        const course = checkProfile(pages, chosen);
+        problems.push(...course.problems);
+        notChecked = course.notChecked;
+      }
       const errors = problems.filter((p) => p.severity === "error").length;
       const warnings = problems.length - errors;
       return jsonResult(
@@ -379,6 +434,7 @@ export function createServer(options) {
           warnings,
           problems: problems.slice(0, 200),
           elementsUsed: tagsUsed,
+          ...(notChecked && notChecked.length ? { notChecked } : {}),
         },
       );
     },
@@ -805,6 +861,9 @@ export function createServer(options) {
         ],
       }),
   );
+
+  registerProfileResources(server);
+  registerCoursePrompt(server);
 
   return server;
 }
