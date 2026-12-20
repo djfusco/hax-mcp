@@ -5,3 +5,8 @@ test-results/
 *.log
 .DS_Store
 public/preview/vendor/
+
+# Local secrets (e.g. YOUTUBE_API_KEY); copy .env.example to .env
+.env
+.env.*
+!.env.example
