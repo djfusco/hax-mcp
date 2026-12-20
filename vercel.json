@@ -8,7 +8,7 @@
   "functions": {
     "api/mcp.js": {
       "maxDuration": 30,
-      "includeFiles": "data/*.json"
+      "includeFiles": "{data/*.json,profiles/**/*.yaml}"
     }
   },
   "rewrites": [{ "source": "/mcp", "destination": "/api/mcp" }],

@@ -10,6 +10,9 @@
  *   npm run serve            http://localhost:3000/mcp
  *   PORT=4000 npm run serve
  *
+ * A .env file at the project root is loaded if there is one (for example
+ * YOUTUBE_API_KEY, see .env.example). Variables already set win over it.
+ *
  * Point the MCP Inspector at http://localhost:3000/mcp (Streamable HTTP).
  * make_site links use PUBLIC_ORIGIN, which defaults here to this server.
  */
@@ -20,6 +23,14 @@ import { fileURLToPath } from "node:url";
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const PUBLIC = path.join(ROOT, "public");
+try {
+  process.loadEnvFile(path.join(ROOT, ".env"));
+} catch (error) {
+  // no .env is fine; one that can't be read is worth saying (never its text)
+  if (error.code !== "ENOENT") {
+    process.stderr.write("Couldn't read .env: " + error.code + "\n");
+  }
+}
 const PORT = Number(process.env.PORT || 3000);
 process.env.PUBLIC_ORIGIN =
   process.env.PUBLIC_ORIGIN || "http://localhost:" + PORT;
@@ -106,6 +117,11 @@ const server = http.createServer(async (req, res) => {
 });
 
 server.listen(PORT, () => {
+  process.stdout.write(
+    process.env.YOUTUBE_API_KEY
+      ? "YOUTUBE_API_KEY is set: video checks will contact YouTube.\n"
+      : 'No YOUTUBE_API_KEY: video checks will say "not checked".\n',
+  );
   process.stdout.write(
     "HAX connector on http://localhost:" + PORT + "/ (MCP at /mcp)\n",
   );
