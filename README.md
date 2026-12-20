@@ -1,5 +1,7 @@
 # HAX connector (mcp.hax.cloud)
 
+> **This is a fork.** It is based on [haxtheweb/mcp](https://github.com/haxtheweb/mcp), the HAX connector, and is **not** the official HAX server and not run by the HAX team. It adds [course profiles](#this-fork-course-profiles) for teachers and homeschool parents. Everything else below describes the upstream server it builds on. Licensed Apache-2.0 like upstream; see `LICENSE`.
+
 HAX's remote MCP server. An AI assistant that speaks the [Model Context Protocol](https://modelcontextprotocol.io/), such as Claude, can search HAX and start a site for someone: it writes the pages, or picks one of HAX's starter sites, and hands the person a link that opens the site in [Make](https://browser.hax.cloud/), HAX in the browser. Make asks the person before it takes anything.
 
 - **Address:** `https://mcp.hax.cloud/mcp` (Streamable HTTP, no sign-in)
@@ -7,20 +9,21 @@ HAX's remote MCP server. An AI assistant that speaks the [Model Context Protocol
 
 ## Tools
 
-| Tool                  | What it does                                                                                                                                 |
-| --------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
-| `make_site`           | Builds a HAX site from pages the assistant writes (HTML) and returns a link that opens it in Make; clients with MCP Apps also show a preview |
-| `check_site`          | Checks draft pages before `make_site`: alt text, right answers on questions, tags and attributes HAX has                                     |
-| `get_element`         | One HAX element's attributes, editor settings and a working example of its markup                                                            |
-| `list_skeletons`      | HAX's starter sites (blog, online course, portfolio, department, landing page and more)                                                      |
-| `start_from_skeleton` | A Make link with a skeleton picked and the site name filled in (`?skeleton=&name=`)                                                          |
-| `remix_site`          | A Make link that opens a published HAX site in its import (`?remix=`)                                                                        |
-| `search_elements`     | HAX web components by what they do, with gallery demo links                                                                                  |
-| `list_themes`         | The themes HAX ships; `make_site` takes one by its element name                                                                              |
-| `search_docs`         | [Learn HAX](https://learn.hax.cloud/) tutorials and [PRAW](https://hax.cloud/) documents                                                     |
-| `get_install_steps`   | Running HAX in the browser, with the HAX CLI, or on a server                                                                                 |
+| Tool                  | What it does                                                                                                                                                                  |
+| --------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `make_site`           | Builds a HAX site from pages the assistant writes (HTML) and returns a link that opens it in Make; clients with MCP Apps also show a preview                                  |
+| `check_site`          | Checks draft pages before `make_site`: alt text, right answers on questions, tags and attributes HAX has. In this fork it can also check them against course profiles (below) |
+| `check_video`         | **Fork only.** Checks one YouTube video against a video policy (age restriction, made-for-kids, embeddable, length, channels, words to avoid)                                 |
+| `get_element`         | One HAX element's attributes, editor settings and a working example of its markup                                                                                             |
+| `list_skeletons`      | HAX's starter sites (blog, online course, portfolio, department, landing page and more)                                                                                       |
+| `start_from_skeleton` | A Make link with a skeleton picked and the site name filled in (`?skeleton=&name=`)                                                                                           |
+| `remix_site`          | A Make link that opens a published HAX site in its import (`?remix=`)                                                                                                         |
+| `search_elements`     | HAX web components by what they do, with gallery demo links                                                                                                                   |
+| `list_themes`         | The themes HAX ships; `make_site` takes one by its element name                                                                                                               |
+| `search_docs`         | [Learn HAX](https://learn.hax.cloud/) tutorials and [PRAW](https://hax.cloud/) documents                                                                                      |
+| `get_install_steps`   | Running HAX in the browser, with the HAX CLI, or on a server                                                                                                                  |
 
-Every tool is annotated read-only, not destructive and closed world: tools answer from data bundled with the server or return a link, and nothing anywhere changes until the person opens a link and says yes in Make.
+Every tool is annotated read-only and not destructive: tools answer from data bundled with the server or return a link, and nothing anywhere changes until the person opens a link and says yes in Make. Every tool is also closed world, except this fork's `check_video` and `check_site` with a `video_policy`, which ask the YouTube API about a video (see [SECURITY.md](SECURITY.md)).
 
 ## How `make_site` gets a site into Make
 
@@ -33,6 +36,49 @@ Every tool is annotated read-only, not destructive and closed world: tools answe
 `make_site` names an [MCP App](https://modelcontextprotocol.io/extensions/apps/overview) resource, `ui://hax/site-preview.html` (`src/preview.js`). Hosts that show MCP Apps, such as Claude, draw it beside the tool's answer: the site's pages drawn with real HAX elements from the HAX CDN, a page list, and **Open in Make**, which opens the same link through the host. The page's script is `public/preview/preview.js`, served from this server; it imports the MCP Apps client and DOMPurify from `public/preview/vendor/`, which `npm run build:public` copies from `node_modules` (not committed). Page HTML is sanitized before it is drawn (SECURITY.md). The theme's own layout, and images from other websites, show once the site is in Make. Clients without MCP Apps get the link as before.
 
 Starting from a skeleton and remixing need no handoff: Make already takes `?skeleton=<name>&name=<site>` and `?remix=<address>`.
+
+## This fork: course profiles
+
+For non-technical teachers and homeschool parents who want an age-appropriate, optionally faith-based course site built with HAX, with the rules kept by the server and not only by the prompt. It adds:
+
+- **Profiles** in [`profiles/`](profiles/README.md), plain YAML files, served as MCP resources (`profiles://audience/age-5`, `profiles://faith/christian-general`, `profiles://video_policy/strict`, `profiles://index`, and `profiles://problems` for files with mistakes):
+  - `audience/`: reading grade, longest sentence, tone, page parts. Ships `age-5`, `ages-6-8`, `grade-9`, `college-intro`, `professional`.
+  - `faith/`: Bible translation, what to include and avoid, guidance for "go deeper" questions. Ships `christian-general` (the default) and two **placeholders**, `catholic` and `nondenominational-evangelical`, marked "DRAFT – needs review by a member of this tradition".
+  - `video_policy/`: `strict`, `standard`, `off`: made-for-kids, longest video, approved and blocked channel ids, words to avoid.
+- **The `build_course_site` prompt** (`audience`, `topic`, optional `faith` and `video_policy`). It gives the assistant the chosen profiles and tells it to use only the person's own materials, show an outline and wait for approval, write the pages, run `check_site` with the profiles, fix every issue, and then call `make_site`.
+- **More in `check_site`** (all optional; without the new inputs it behaves as before): reading grade and sentence length against the audience (warnings), words to avoid (errors), scripture references that name a different Bible translation than the faith profile's (errors), and every YouTube embed checked against the video policy.
+- **`check_video`**: one video against a video policy, using the YouTube Data API v3.
+
+HAX's `video-player` plays YouTube through `youtube-nocookie.com` with related videos off (`rel=0`) whatever address you give it (checked in `@haxtheweb/a11y-media-player` 26.12), so videos go in a `video-player`, which `check_site` requires; an `<iframe>` is an error (HAX removes it on import).
+
+### What the checks can and can't do
+
+- **Video checks screen YouTube's information about a video, not the video.** They can't see what is in it. Always preview a video yourself before using it with children. YouTube doesn't mark every adult video as age-restricted.
+- **Faith profiles guide the writing.** Nothing here can verify doctrine or that a quotation is accurate; ask a person from the tradition to read the finished course. A translation mismatch is caught only where the page names a translation, such as "John 3:16 (NIV)".
+- **Reading level is an estimate** (Flesch–Kincaid, English text), usually within a grade or so.
+- Required page parts and tone in an audience profile are passed to the assistant but can't be checked by a program; `check_site` lists them under `notChecked`.
+
+### Set `YOUTUBE_API_KEY`
+
+Create a key in the Google Cloud console with the **YouTube Data API v3** enabled, and restrict it to that API. Don't restrict it by IP address or website: a server calls it, and Vercel's addresses change. It costs 1 quota unit a call (10,000 a day by default), and `check_site` looks up all of a site's videos in one call.
+
+- **Locally:** `cp .env.example .env`, put your key in `.env` (git ignores it), and run `npm run serve`; it loads `.env`. Tests never read `.env` and never call YouTube.
+- **On Vercel:** Project, Settings, Environment Variables, add `YOUTUBE_API_KEY` for Production (and Preview if you use it), then redeploy. Or: `vercel env add YOUTUBE_API_KEY production`.
+- **Without a key** videos aren't looked up: `check_video` answers `not checked: no API key configured`, and `check_site` warns for each video.
+
+The key is sent in a request header, never in an address, and is removed from every answer and error.
+
+### Edit or add profiles
+
+Copy a file in `profiles/` (for example `profiles/audience/grade-9.yaml` to `my-class.yaml`), edit it in any text editor, and restart or redeploy. The file name is its id. A file with a mistake is skipped, and `profiles://problems` says where. Details: [profiles/README.md](profiles/README.md).
+
+### Run and deploy
+
+Run locally as under [Develop](#develop) (`npm ci`, `npm run serve`, and the MCP Inspector at `http://localhost:3000/mcp`). Deploy as under [Deploy (Vercel)](#deploy-vercel); `vercel.json` already ships `profiles/` with the function.
+
+### Keeping it upstreamable
+
+The general parts, with no outside service, are `profiles/`, `src/profiles.js`, `src/readability.js`, `src/course.js` and `src/check-profile.js`. The YouTube parts are `src/youtube.js`, `src/video-tool.js`, `src/video-id.js` and the lookup in `check_site`; they are the only code that makes a request while answering one.
 
 ## Where the search data comes from
 
@@ -78,6 +124,7 @@ Without it those tests are skipped locally; CI always runs them against haxcms-n
 
 - `PUBLIC_ORIGIN`: where this server is served (default `https://mcp.hax.cloud`), used in `make_site` links and the Kit supplier definition
 - `MAKE_ORIGIN`: the Make to send people to (default `https://browser.hax.cloud`). A self-hosted copy also changes the `hax-make-origin` meta tag and the `script-src` in `vercel.json`.
+- `YOUTUBE_API_KEY` (this fork): lets `check_video` and `check_site` look videos up. Add it under Project, Settings, Environment Variables, and redeploy. See [Set `YOUTUBE_API_KEY`](#set-youtube_api_key).
 
 ## Before submitting to the directory
 
