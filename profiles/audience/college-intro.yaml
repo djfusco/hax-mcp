@@ -1,0 +1,15 @@
+# Audience profile: College, intro level
+# To make your own, copy this file, change the name, and edit the values.
+# The file name (without .yaml) is the id you pick when building a course.
+title: "College, intro level"
+description: "Introductory college-level material for adult learners."
+reading_level:
+  target_grade: 12 # aim for this US school grade level
+  max_grade: 14 # check_site warns above this
+max_sentence_words: 30 # check_site warns about longer sentences
+tone: "Clear academic tone. Define terms, give examples, cite where ideas come from."
+required_elements:
+  - "Learning objectives at the top of each lesson"
+  - "Key terms"
+  - "Discussion questions or an assessment"
+avoid_words: [] # words that must not appear (case-insensitive)

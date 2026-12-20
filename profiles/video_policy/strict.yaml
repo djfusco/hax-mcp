@@ -1,0 +1,12 @@
+# Video policy: strict
+# To make your own, copy this file and edit the values.
+title: "Strict: made-for-kids only, short videos"
+allow_videos: true # false means no YouTube videos at all
+require_made_for_kids: true # YouTube's "made for kids" setting must be on
+max_minutes: 10 # videos longer than this fail (0 = no limit)
+approved_channel_ids: [] # if not empty, ONLY these channel IDs pass (they start with UC)
+blocked_channel_ids: [] # these channel IDs always fail
+avoid_words: # words that fail a video if in its title, description or tags
+  - "violence"
+  - "scary"
+  - "prank"

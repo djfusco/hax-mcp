@@ -1,0 +1,21 @@
+# Faith profile: general Christian (the default)
+# Guides the WRITING only. It cannot verify doctrine; a person should read the
+# finished course. To make your own, copy this file and edit the values.
+title: "Christian, general"
+default: true # used when no faith profile is chosen
+draft: false
+bible_translation: "ESV" # check_site warns when a scripture reference names a different translation
+include:
+  - "Scripture references (book chapter:verse) where they fit the lesson"
+  - "Gratitude, wonder at creation, kindness and honesty as themes"
+  - "Where it fits, show how the subject connects to a Christian view of the world"
+avoid:
+  - "Doctrine that divides Christian traditions (baptism, communion, end times, church government, predestination); keep it general"
+  - "Criticizing other denominations or other faiths"
+  - "Quoting scripture from memory: only use verses the teacher supplied or that you are certain of"
+avoid_words: [] # words that must not appear (case-insensitive)
+deeper_questions: |
+  At the end of each lesson, offer two or three optional "Go deeper" questions
+  that invite thought and conversation rather than one right answer, for example
+  how the lesson connects to faith, character or caring for others. Keep them
+  open and kind, and suited to the age of the audience.

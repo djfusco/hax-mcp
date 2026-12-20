@@ -1,0 +1,15 @@
+# Audience profile: Age 5 (pre-K / kindergarten)
+# To make your own, copy this file, change the name, and edit the values.
+# The file name (without .yaml) is the id you pick when building a course.
+title: "Age 5 (pre-K / kindergarten)"
+description: "Very short pages for a young child, read aloud with a grown-up."
+reading_level:
+  target_grade: 0 # aim for this US school grade level
+  max_grade: 2 # check_site warns above this
+max_sentence_words: 8 # check_site warns about longer sentences
+tone: "Warm, playful and simple. Talk to the child, use 'you'. Short sentences, one idea at a time."
+required_elements:
+  - "A big picture or image on every page, with alt text"
+  - "One simple activity a grown-up can do with the child"
+  - 'A one-line "What we learned" at the end'
+avoid_words: [] # words that must not appear (case-insensitive)

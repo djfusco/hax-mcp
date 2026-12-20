@@ -1,0 +1,15 @@
+# Audience profile: Ages 6-8 (grades 1-3)
+# To make your own, copy this file, change the name, and edit the values.
+# The file name (without .yaml) is the id you pick when building a course.
+title: "Ages 6-8 (grades 1-3)"
+description: "Short, friendly pages for early readers."
+reading_level:
+  target_grade: 2 # aim for this US school grade level
+  max_grade: 4 # check_site warns above this
+max_sentence_words: 12 # check_site warns about longer sentences
+tone: "Friendly and encouraging. Explain new words right where they appear."
+required_elements:
+  - "A picture or image with alt text on most pages"
+  - 'A short "New words" list'
+  - "A simple question or activity at the end of each page"
+avoid_words: [] # words that must not appear (case-insensitive)

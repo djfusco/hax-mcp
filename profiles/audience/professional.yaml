@@ -1,0 +1,15 @@
+# Audience profile: Professional
+# To make your own, copy this file, change the name, and edit the values.
+# The file name (without .yaml) is the id you pick when building a course.
+title: "Professional"
+description: "Plain, practical material for working adults."
+reading_level:
+  target_grade: 10 # aim for this US school grade level
+  max_grade: 12 # check_site warns above this
+max_sentence_words: 25 # check_site warns about longer sentences
+tone: "Practical and concise. Lead with what the reader can do after the lesson."
+required_elements:
+  - "Learning objectives"
+  - "A worked example or case"
+  - "A short knowledge check"
+avoid_words: [] # words that must not appear (case-insensitive)

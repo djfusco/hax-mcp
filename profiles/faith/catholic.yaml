@@ -1,0 +1,14 @@
+# DRAFT – needs review by a member of this tradition
+# This is a placeholder written by someone outside the tradition. Do not rely
+# on it until a Catholic teacher or pastor has reviewed and corrected it.
+title: "Catholic (DRAFT – needs review)"
+default: false
+draft: true
+bible_translation: "NABRE"
+include:
+  - "TODO: add what a Catholic course should include"
+avoid:
+  - "TODO: add what a Catholic course should avoid"
+avoid_words: []
+deeper_questions: |
+  TODO: add guidance for "Go deeper" questions in this tradition.

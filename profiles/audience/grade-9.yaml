@@ -1,0 +1,15 @@
+# Audience profile: Grade 9
+# To make your own, copy this file, change the name, and edit the values.
+# The file name (without .yaml) is the id you pick when building a course.
+title: "Grade 9"
+description: "Clear, respectful pages for a teenager starting high school."
+reading_level:
+  target_grade: 9 # aim for this US school grade level
+  max_grade: 11 # check_site warns above this
+max_sentence_words: 25 # check_site warns about longer sentences
+tone: "Direct and respectful. Treat the reader as capable; define technical terms once."
+required_elements:
+  - "Learning goals at the top of each lesson"
+  - "A reading, activity or discussion task"
+  - "A short check-your-understanding quiz or reflection"
+avoid_words: [] # words that must not appear (case-insensitive)

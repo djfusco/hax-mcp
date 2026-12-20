@@ -1,0 +1,14 @@
+# DRAFT – needs review by a member of this tradition
+# This is a placeholder written by someone outside the tradition. Do not rely
+# on it until a Nondenominational evangelical teacher or pastor has reviewed and corrected it.
+title: "Nondenominational evangelical (DRAFT – needs review)"
+default: false
+draft: true
+bible_translation: "ESV"
+include:
+  - "TODO: add what a Nondenominational evangelical course should include"
+avoid:
+  - "TODO: add what a Nondenominational evangelical course should avoid"
+avoid_words: []
+deeper_questions: |
+  TODO: add guidance for "Go deeper" questions in this tradition.
