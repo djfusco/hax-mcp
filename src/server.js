@@ -11,9 +11,11 @@
  *   (src/data.js) or return a link; the person acts on a link themselves,
  *   and Make asks them before it takes anything.
  * - No tool fetches anything, so no input can make this server reach out
- *   to another address.
- * - Every tool declares its annotations: read-only, not destructive, closed
- *   world.
+ *   to another address. The one exception: check_video, and check_site when
+ *   given a video_policy, ask the YouTube Data API about a video id (see
+ *   src/youtube.js and SECURITY.md). Those two say so with openWorldHint.
+ * - Every tool declares its annotations: read-only, not destructive, and
+ *   closed world (except those two).
  * - make_site's in-chat preview (an MCP App, src/preview.js) draws only
  *   sanitized page HTML, and loads HAX elements only from the HAX CDN.
  */
@@ -46,6 +48,8 @@ import {
   previewHtml,
 } from "./preview.js";
 import { getProfile, ids } from "./profiles.js";
+import { registerVideoTool, resultShape } from "./video-tool.js";
+import { HONESTY, checkVideos } from "./youtube.js";
 import { rank } from "./search.js";
 import {
   DEFAULT_THEME,
@@ -335,7 +339,7 @@ export function createServer(options) {
     {
       title: "Check pages before making a site",
       description:
-        "Check the pages you are about to pass to make_site, the same way, before you call it. It reports errors to fix (images without alt text, questions with no right answer, scripts or event handlers HAX removes) and warnings (tags that aren't HAX elements, attributes an element doesn't have, an h1 inside a page). For a course, also pass the audience, faith and video_policy profile ids (see profiles://index) to check reading level, sentence length, words to avoid, scripture translation and YouTube embeds. Changes nothing.",
+        "Check the pages you are about to pass to make_site, the same way, before you call it. It reports errors to fix (images without alt text, questions with no right answer, scripts or event handlers HAX removes) and warnings (tags that aren't HAX elements, attributes an element doesn't have, an h1 inside a page). For a course, also pass the audience, faith and video_policy profile ids (see profiles://index) to check reading level, sentence length, words to avoid, scripture translation and YouTube embeds; with a video_policy it asks the YouTube API about each embedded video. Changes nothing.",
       inputSchema: {
         pages: z
           .array(pageShape)
@@ -380,8 +384,12 @@ export function createServer(options) {
         ),
         elementsUsed: z.array(z.string()),
         notChecked: z.array(z.string()).optional(),
+        videos: z
+          .array(z.object({ ...resultShape, page: z.number() }))
+          .optional(),
       },
-      annotations: READ_ONLY,
+      // with a video_policy it asks the YouTube API about each video
+      annotations: { ...READ_ONLY, openWorldHint: true },
     },
     async ({ pages, audience, faith, video_policy }) => {
       const { problems, tagsUsed } = checkPages(pages, {
@@ -389,6 +397,7 @@ export function createServer(options) {
         detailsByTag,
       });
       let notChecked;
+      let videos;
       const chosen = {};
       for (const [key, kind, id] of [
         ["audience", "audience", audience],
@@ -416,6 +425,37 @@ export function createServer(options) {
         const course = checkProfile(pages, chosen);
         problems.push(...course.problems);
         notChecked = course.notChecked;
+        if (chosen.videoPolicy && course.videos.length) {
+          const results = await checkVideos(
+            course.videos.map((v) => v.id),
+            chosen.videoPolicy,
+          );
+          const byId = new Map(results.map((r) => [r.id, r]));
+          videos = course.videos.map((v) => ({
+            ...byId.get(v.id),
+            page: v.page,
+          }));
+          for (const video of videos) {
+            if (video.status === "pass") {
+              continue;
+            }
+            problems.push({
+              page: video.page,
+              pageTitle: pages[video.page].title,
+              severity: video.status === "fail" ? "error" : "warning",
+              rule: "video-check",
+              message:
+                "Video " +
+                video.url +
+                (video.status === "fail"
+                  ? " fails the video policy: " + video.reasons.join(" ")
+                  : ": " +
+                    video.reasons[0] +
+                    ". Preview it yourself before using it."),
+            });
+          }
+          notChecked.push(HONESTY);
+        }
       }
       const errors = problems.filter((p) => p.severity === "error").length;
       const warnings = problems.length - errors;
@@ -435,6 +475,7 @@ export function createServer(options) {
           problems: problems.slice(0, 200),
           elementsUsed: tagsUsed,
           ...(notChecked && notChecked.length ? { notChecked } : {}),
+          ...(videos ? { videos } : {}),
         },
       );
     },
@@ -864,6 +905,7 @@ export function createServer(options) {
 
   registerProfileResources(server);
   registerCoursePrompt(server);
+  registerVideoTool(server);
 
   return server;
 }

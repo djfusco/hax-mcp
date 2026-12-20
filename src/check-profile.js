@@ -61,6 +61,14 @@ const REFERENCE = new RegExp("\\b" + BOOK + "\\s+\\d{1,3}:\\d{1,3}");
 
 const escapeRegExp = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
+/** A case-insensitive whole-word pattern for a word or phrase to avoid. */
+export function avoidPattern(word) {
+  return new RegExp(
+    "(?<![\\p{L}\\p{N}])" + escapeRegExp(word) + "(?![\\p{L}\\p{N}])",
+    "iu",
+  );
+}
+
 export const NOT_CHECKED = {
   audience:
     "The audience's required page elements and tone can't be checked by a program; check them yourself.",
@@ -116,10 +124,7 @@ export function checkProfile(pages, chosen) {
   ];
   const avoidPatterns = avoid.map((word) => ({
     word,
-    pattern: new RegExp(
-      "(?<![\\p{L}\\p{N}])" + escapeRegExp(word) + "(?![\\p{L}\\p{N}])",
-      "iu",
-    ),
+    pattern: avoidPattern(word),
   }));
   const wantedTranslation = faith && faith.bible_translation.toUpperCase();
 

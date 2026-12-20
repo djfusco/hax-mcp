@@ -9,7 +9,7 @@ These are the invariants a change must not break. The code repeats them where th
 **The server changes nothing and reaches nowhere.**
 
 - Every tool is read-only: it answers from `data/*.json`, bundled at build time, or returns a link. Tools are annotated `readOnlyHint: true`, `destructiveHint: false`, `openWorldHint: false`.
-- No tool fetches anything, so no input can make the server contact another address. Only the build (`scripts/build-data.mjs`) fetches, from fixed addresses.
+- No tool fetches anything, so no input can make the server contact another address. Only the build (`scripts/build-data.mjs`) fetches, from fixed addresses. **One exception, in this fork:** `check_video`, and `check_site` when it is given a `video_policy`, ask the YouTube Data API (`https://www.googleapis.com/youtube/v3/videos`, `src/youtube.js`) about a video. They are annotated `openWorldHint: true` and the tools test lists them by name. The rules that keep it narrow: the address is fixed; only an 11-character video id (`src/video-id.js`) is ever sent, never an address someone typed; the key (`YOUTUBE_API_KEY`) travels in a request header, never in an address, and is scrubbed from every answer and error; a request times out after 8 seconds; nothing is written or kept. Their answers say that they screen YouTube's information about a video and do not replace a person previewing it.
 - The MCP endpoint is stateless: no sessions, no accounts, no cookies, nothing written. Any origin may call it (CORS `*`), because there is nothing for another origin to borrow.
 - Request bodies are capped (`MAX_BODY_BYTES` in `api/mcp.js`) and every tool input has a length limit in its schema.
 

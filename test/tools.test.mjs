@@ -7,6 +7,9 @@ import { test } from "node:test";
 import { skeletons, themes } from "../src/data.js";
 import { callTool, rpc } from "./helpers.mjs";
 
+// tools that contact YouTube (SECURITY.md); every other tool is closed world
+const OPEN_WORLD = new Set(["check_site", "check_video"]);
+
 test("initialize names the server and gives instructions", async () => {
   const result = await rpc("initialize", {
     protocolVersion: "2025-06-18",
@@ -23,6 +26,7 @@ test("every tool has a title, description, schemas and safe annotations", async 
   const names = tools.map((t) => t.name).sort();
   assert.deepEqual(names, [
     "check_site",
+    "check_video",
     "get_element",
     "get_install_steps",
     "list_skeletons",
@@ -40,7 +44,12 @@ test("every tool has a title, description, schemas and safe annotations", async 
     assert.equal(tool.outputSchema.type, "object", tool.name);
     assert.equal(tool.annotations.readOnlyHint, true, tool.name);
     assert.equal(tool.annotations.destructiveHint, false, tool.name);
-    assert.equal(tool.annotations.openWorldHint, false, tool.name);
+    // the exception SECURITY.md documents: these two ask the YouTube API
+    assert.equal(
+      tool.annotations.openWorldHint,
+      OPEN_WORLD.has(tool.name),
+      tool.name,
+    );
     assert.equal(typeof tool.annotations.idempotentHint, "boolean", tool.name);
   }
 });
