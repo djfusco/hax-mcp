@@ -1,0 +1,8 @@
+# Example video list. Copy this file, replace the addresses with your own, and
+# put it in the same Project or folder as your other course materials.
+# One video per line: the full YouTube address, then a few words on where it
+# belongs. Lines starting with # are notes. Each video needs its own address
+# (a playlist link won't work). These addresses are placeholders.
+https://www.youtube.com/watch?v=XXXXXXXXXXX  Lesson 2: how bees make honey
+https://youtu.be/YYYYYYYYYYY  Lesson 4: the waggle dance
+https://www.youtube.com/watch?v=ZZZZZZZZZZZ  Lesson 5: a day in the hive (optional, only if time allows)

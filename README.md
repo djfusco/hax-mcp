@@ -68,6 +68,10 @@ Create a key in the Google Cloud console with the **YouTube Data API v3** enable
 
 The key is sent in a request header, never in an address, and is removed from every answer and error.
 
+### Examples
+
+[examples/README.md](examples/README.md) has prompts to copy (a course from your own PDFs, a list of videos you already picked, no videos, your own faith profile, checking one video) and a [video list template](examples/videos.txt).
+
 ### Edit or add profiles
 
 Copy a file in `profiles/` (for example `profiles/audience/grade-9.yaml` to `my-class.yaml`), edit it in any text editor, and restart or redeploy. The file name is its id. A file with a mistake is skipped, and `profiles://problems` says where. Details: [profiles/README.md](profiles/README.md).
