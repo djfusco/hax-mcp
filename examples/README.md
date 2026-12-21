@@ -41,6 +41,27 @@ title with no link can't be used (the server has no search), and a playlist
 link can't be opened. The assistant passes your list to the checks, so a video that isn't on it fails. When the server has a YouTube key, each listed video is also screened against the policy and a failing one is reported with its reasons, and the assistant should ask you for another. When the server has no key, listed videos are allowed through unscreened with a warning to preview them. You should still
 preview every video yourself.
 
+### Finding videos first, then checking them
+
+The server doesn't search for videos. Your assistant can, if the chat has web
+search turned on, and that needs no YouTube key. Ask it for candidates, then
+have them checked:
+
+> Find 10 videos for 7-year-olds about how honeybees make honey. Give me the
+> addresses and a line on each, and wait. I'll pick which ones to use.
+
+Add the ones you choose to your list (like [videos.txt](videos.txt)) and say
+"use these". Then:
+
+- With a YouTube key on the server, each video is checked against the video
+  policy (made for kids, age restriction, length, channel).
+- With no key, the videos on your list are allowed through unscreened, with a
+  warning to preview each one.
+
+A search result being kid-friendly in Google or in the assistant's opinion is
+not the same as YouTube marking it made for kids, so a video you like may fail
+`strict`. Use `standard` if that happens, or choose another video.
+
 ## 3. No videos at all
 
 Choose the video policy `off`, or just give no video links. The text checks
