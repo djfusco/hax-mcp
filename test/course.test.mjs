@@ -39,6 +39,8 @@ test("build_course_site is listed and puts the chosen profiles in the prompt", a
     text,
     /audience "ages-6-8" and faith "christian-general" and video_policy "strict"|faith "christian-general"/,
   );
+  assert.match(text, /pass every address from it as approved_videos/);
+  assert.match(text, /on their list but not screened/);
   assert.match(text, /Then call make_site/);
   assert.match(text, /not at the video itself/);
   assert.doesNotMatch(text, /DRAFT that no one/);

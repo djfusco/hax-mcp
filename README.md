@@ -64,7 +64,8 @@ Create a key in the Google Cloud console with the **YouTube Data API v3** enable
 
 - **Locally:** `cp .env.example .env`, put your key in `.env` (git ignores it), and run `npm run serve`; it loads `.env`. Tests never read `.env` and never call YouTube.
 - **On Vercel:** Project, Settings, Environment Variables, add `YOUTUBE_API_KEY` for Production (and Preview if you use it), then redeploy. Or: `vercel env add YOUTUBE_API_KEY production`.
-- **Without a key** videos aren't looked up: `check_video` answers `not checked: no API key configured`, and `check_site` warns for each video.
+- **Without a key** videos aren't looked up. If the person gave a list of videos (for example [examples/videos.txt](examples/videos.txt)), the assistant passes it as `approved_videos`: a video on the list is allowed through as "on your list, not screened" (a warning: the person must preview it), and any video not on the list fails. With no list, `check_video` answers `not checked: no API key configured` and `check_site` warns for each video.
+- **To stop others using your key,** delete `YOUTUBE_API_KEY` under Project, Settings, Environment Variables, and redeploy. Everything keeps working on people's own video lists, with no YouTube lookups at all. Add the key back when you want the full checks.
 
 The key is sent in a request header, never in an address, and is removed from every answer and error.
 

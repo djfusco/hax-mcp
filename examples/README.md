@@ -38,8 +38,7 @@ materials ([videos.txt](videos.txt) is a template) and say so:
 
 Each video needs its own full address, plus a few words on where it belongs. A
 title with no link can't be used (the server has no search), and a playlist
-link can't be opened. A video that fails the policy is reported with its
-reasons, and the assistant should ask you for another. You should still
+link can't be opened. The assistant passes your list to the checks, so a video that isn't on it fails. When the server has a YouTube key, each listed video is also screened against the policy and a failing one is reported with its reasons, and the assistant should ask you for another. When the server has no key, listed videos are allowed through unscreened with a warning to preview them. You should still
 preview every video yourself.
 
 ## 3. No videos at all

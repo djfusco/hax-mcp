@@ -176,7 +176,7 @@ export function coursePromptText({ audience, faith, videoPolicy, topic }) {
       faith.id +
       '" and video_policy "' +
       videoPolicy.id +
-      '". Fix every error and every warning it reports, then run it again until it is clean. If a video fails, say why in plain words and ask the person for a different one. If check_site says a video could not be checked, tell the person that it was not checked and that they must preview it themselves.',
+      '". Fix every error and every warning it reports, then run it again until it is clean. If the person gave you a list of videos (a file or links), pass every address from it as approved_videos each time, so a video that is not theirs fails. If a video fails, say why in plain words and ask the person for a different one. If check_site says a video could not be checked, or is on their list but not screened (the server has no YouTube key), tell the person that it was not screened and that they must preview it themselves.',
     "5. **Then call make_site** and give the person the link.",
     "",
     "## Be honest with the person",

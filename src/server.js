@@ -48,7 +48,12 @@ import {
   previewHtml,
 } from "./preview.js";
 import { getProfile, ids } from "./profiles.js";
-import { registerVideoTool, resultShape } from "./video-tool.js";
+import {
+  approvedIds,
+  approvedVideosField,
+  registerVideoTool,
+  resultShape,
+} from "./video-tool.js";
 import { HONESTY, checkVideos } from "./youtube.js";
 import { rank } from "./search.js";
 import {
@@ -367,6 +372,7 @@ export function createServer(options) {
           .describe(
             "Video policy id: strict, standard or off (profiles://video_policy/…): checks embedded videos.",
           ),
+        approved_videos: approvedVideosField,
       },
       outputSchema: {
         ok: z.boolean(),
@@ -391,7 +397,7 @@ export function createServer(options) {
       // with a video_policy it asks the YouTube API about each video
       annotations: { ...READ_ONLY, openWorldHint: true },
     },
-    async ({ pages, audience, faith, video_policy }) => {
+    async ({ pages, audience, faith, video_policy, approved_videos }) => {
       const { problems, tagsUsed } = checkPages(pages, {
         elementByTag,
         detailsByTag,
@@ -429,6 +435,7 @@ export function createServer(options) {
           const results = await checkVideos(
             course.videos.map((v) => v.id),
             chosen.videoPolicy,
+            { approved: approvedIds(approved_videos) },
           );
           const byId = new Map(results.map((r) => [r.id, r]));
           videos = course.videos.map((v) => ({
@@ -449,9 +456,11 @@ export function createServer(options) {
                 video.url +
                 (video.status === "fail"
                   ? " fails the video policy: " + video.reasons.join(" ")
-                  : ": " +
-                    video.reasons[0] +
-                    ". Preview it yourself before using it."),
+                  : video.status === "approved_unchecked"
+                    ? " is " + video.reasons[0] + "."
+                    : ": " +
+                      video.reasons[0] +
+                      ". Preview it yourself before using it."),
             });
           }
           notChecked.push(HONESTY);

@@ -216,20 +216,81 @@ function notChecked(id, reason) {
 
 export const NO_KEY = "not checked: no API key configured";
 
+function onYourListOnly(id) {
+  return {
+    id,
+    url: "https://www.youtube.com/watch?v=" + id,
+    title: "",
+    channel: "",
+    status: "approved_unchecked",
+    reasons: [
+      "on your list of videos, but not screened (no API key configured). Preview it yourself before using it",
+    ],
+    checks: [
+      { name: "on-your-list", ok: true, detail: "On the person's list." },
+    ],
+  };
+}
+
+function notOnYourList(id) {
+  return {
+    id,
+    url: "https://www.youtube.com/watch?v=" + id,
+    title: "",
+    channel: "",
+    status: "fail",
+    reasons: [
+      "This video is not on the list of videos the person gave. Use only their videos, or ask them to add it.",
+    ],
+    checks: [
+      {
+        name: "on-your-list",
+        ok: false,
+        detail: "Not on the person's list of videos.",
+      },
+    ],
+  };
+}
+
 /**
  * Check videos (by id) against a video policy's data. Never throws: a
  * problem reaching YouTube comes back as "not_checked" for each video.
+ *
+ * options.approved: the ids on the person's own list of videos (from a file
+ * they supplied). When given, a video not on it fails, and with no API key a
+ * video on it passes unscreened ("approved_unchecked"): the server can't
+ * look at it, so the person vouches for it and must preview it.
  * @returns {Promise<Array>} one result per distinct id, in order
  */
 export async function checkVideos(ids, policy, options = {}) {
   const distinct = [...new Set(ids)];
-  const key = "key" in options ? options.key : apiKey();
   if (!policy.allow_videos) {
     // no lookup needed: none are allowed
     return distinct.map((id) => evaluateVideo(id, undefined, policy));
   }
+  const approved = options.approved ? new Set(options.approved) : null;
+  const results = new Map();
+  if (approved) {
+    for (const id of distinct) {
+      if (!approved.has(id)) {
+        results.set(id, notOnYourList(id));
+      }
+    }
+  }
+  const toLookUp = distinct.filter((id) => !results.has(id));
+  if (toLookUp.length) {
+    const looked = await lookUp(toLookUp, policy, options, Boolean(approved));
+    looked.forEach((result) => results.set(result.id, result));
+  }
+  return distinct.map((id) => results.get(id));
+}
+
+async function lookUp(distinct, policy, options, listed) {
+  const key = "key" in options ? options.key : apiKey();
   if (!key) {
-    return distinct.map((id) => notChecked(id, NO_KEY));
+    return distinct.map((id) =>
+      listed ? onYourListOnly(id) : notChecked(id, NO_KEY),
+    );
   }
   const doFetch = options.fetch || globalThis.fetch;
   const items = new Map();

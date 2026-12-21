@@ -343,3 +343,101 @@ test("check_site makes no YouTube call without a video_policy", async () => {
   assert.equal(calls.length, 0);
   assert.equal(result.structuredContent.videos, undefined);
 });
+
+const OTHER = "bbbbbbbbbbb";
+const embed = (id) =>
+  '<video-player source="https://www.youtube.com/watch?v=' +
+  id +
+  '"></video-player>';
+
+test("no key and a list: listed videos pass unscreened, others fail, no lookup", async () => {
+  delete process.env.YOUTUBE_API_KEY;
+  const results = await checkVideos([ID, OTHER], policy("strict"), {
+    approved: [ID],
+  });
+  assert.equal(results[0].status, "approved_unchecked");
+  assert.match(results[0].reasons[0], /not screened/);
+  assert.equal(results[1].status, "fail");
+  assert.match(results[1].reasons[0], /not on the list/);
+  assert.equal(calls.length, 0);
+});
+
+test("a policy that allows no videos still blocks a listed video", async () => {
+  delete process.env.YOUTUBE_API_KEY;
+  const [result] = await checkVideos([ID], policy("off"), { approved: [ID] });
+  assert.equal(result.status, "fail");
+});
+
+test("with a key and a list: only listed videos are looked up, and still checked", async () => {
+  respond = () => ({
+    items: [merge({ status: { madeForKids: false } })],
+  });
+  const results = await checkVideos([ID, OTHER], policy("strict"), {
+    approved: [ID],
+  });
+  assert.equal(calls.length, 1);
+  assert.ok(calls[0].url.includes("id=" + ID) && !calls[0].url.includes(OTHER));
+  assert.equal(results[0].status, "fail"); // listed, but not made for kids
+  assert.match(results[0].reasons[0], /made for kids/);
+  assert.equal(results[1].status, "fail"); // not on the list
+});
+
+test("check_site with approved_videos and no key: warn on listed, error on others", async () => {
+  delete process.env.YOUTUBE_API_KEY;
+  const result = await callTool("check_site", {
+    video_policy: "strict",
+    approved_videos: ["https://youtu.be/" + ID, "not a video at all"],
+    pages: [
+      { title: "One", html: embed(ID) },
+      { title: "Two", html: embed(OTHER) },
+    ],
+  });
+  const sc = result.structuredContent;
+  assert.equal(calls.length, 0);
+  assert.deepEqual(
+    sc.videos.map((v) => [v.page, v.status]),
+    [
+      [0, "approved_unchecked"],
+      [1, "fail"],
+    ],
+  );
+  const bySeverity = Object.fromEntries(
+    sc.problems
+      .filter((p) => p.rule === "video-check")
+      .map((p) => [p.page, p.severity]),
+  );
+  assert.deepEqual(bySeverity, { 0: "warning", 1: "error" });
+  assert.equal(sc.ok, false);
+  assert.match(
+    sc.problems.find((p) => p.page === 0 && p.rule === "video-check").message,
+    /on your list of videos, but not screened/,
+  );
+});
+
+test("check_site: a listed video alone with no key is ok, with a warning", async () => {
+  delete process.env.YOUTUBE_API_KEY;
+  const result = await callTool("check_site", {
+    video_policy: "standard",
+    approved_videos: [ID],
+    pages: [{ title: "One", html: embed(ID) }],
+  });
+  assert.equal(result.structuredContent.ok, true);
+  assert.equal(result.structuredContent.warnings, 1);
+});
+
+test("check_video with a list: unlisted fails, listed is unscreened without a key", async () => {
+  delete process.env.YOUTUBE_API_KEY;
+  const listed = await callTool("check_video", {
+    url_or_id: ID,
+    video_policy: "strict",
+    approved_videos: ["https://www.youtube.com/watch?v=" + ID],
+  });
+  assert.equal(listed.structuredContent.status, "approved_unchecked");
+  assert.match(listed.content[0].text, /^ON YOUR LIST, NOT SCREENED/);
+  const unlisted = await callTool("check_video", {
+    url_or_id: OTHER,
+    video_policy: "strict",
+    approved_videos: [ID],
+  });
+  assert.equal(unlisted.structuredContent.status, "fail");
+});
