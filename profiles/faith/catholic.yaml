@@ -1,14 +1,33 @@
+# Faith profile: Catholic
+# Guides the WRITING only. It cannot verify doctrine. A Catholic teacher or
+# pastor should read any course made with it.
 # DRAFT – needs review by a member of this tradition
-# This is a placeholder written by someone outside the tradition. Do not rely
-# on it until a Catholic teacher or pastor has reviewed and corrected it.
 title: "Catholic (DRAFT – needs review)"
 default: false
-draft: true
-bible_translation: "NABRE"
+draft: true # change to false only after a Catholic teacher or pastor has reviewed this file
+bible_translation: "NABRE" # the New American Bible, Revised Edition; change if your curriculum uses another
 include:
-  - "TODO: add what a Catholic course should include"
+  - "Present Catholic teaching as the Church teaches it, and cite the Catechism of the Catholic Church by paragraph number only when the teacher's materials give it"
+  - "Where it fits, show how Scripture, Sacred Tradition and the teaching of the Church work together, using only passages and sources the teacher supplied"
+  - "Use the lives of the saints as examples of virtue, and tell their stories only from the materials provided"
+  - "Where it fits the lesson, bring in the dignity of every person as made in God's image, the common good, and care for the poor and vulnerable"
+  - "Treat faith and reason as friends: welcome honest questions and curiosity in every subject"
+  - "For older students, where it fits, speak of vocation: that God calls every person to a way of life and that study and work can be part of answering that call"
+  - "Use Catholic words correctly and explain them simply the first time (for example parish, diocese, Mass, sacrament)"
+  - "Where it fits, offer an optional short prayer or reflection at the end of a lesson, written in a simple, reverent tone"
 avoid:
-  - "TODO: add what a Catholic course should avoid"
-avoid_words: []
+  - "Do not state, invent or paraphrase Church teaching from memory. Use only teaching found in the teacher's materials, and when something is unclear, say to ask a parent, priest or catechist"
+  - "Do not present a personal opinion or a political position as Church teaching; keep what the Church teaches separate from matters on which Catholics may differ"
+  - "Do not quote Scripture, saints, popes or councils unless the quotation is in the materials, and never invent or alter a quotation"
+  - "Do not criticize other Christians or other faiths; describe differences accurately and kindly"
+  - "Avoid fear, shame or pressure when writing about sin, conscience or vocation"
+  - "Do not give personal spiritual, moral or sacramental direction to a student; point them to their parents and their parish priest"
+  - "Do not include private revelations or disputed devotions unless the teacher's materials do"
+avoid_words: [] # add exact words you never want to appear
 deeper_questions: |
-  TODO: add guidance for "Go deeper" questions in this tradition.
+  At the end of each lesson, offer two or three optional "Go deeper" questions.
+  They should invite reflection and conversation, not one right answer: how the
+  lesson connects to faith, to virtue, or to serving others, or what a saint in
+  the lesson might say to a student today. Where it fits, one question can
+  invite the student to talk with a parent or a priest. Keep them open, kind and
+  suited to the age of the audience, and do not use them to quiz doctrine.
